@@ -12,13 +12,29 @@
                 "@rel": "alternate"
             }
         ],
-        "updated": "2026-11-26T00:00:00.000Z",
+        "updated": "2026-11-28T12:30:00.000Z",
         "author": {
             "name": "Multiple Authors",
             "uri": "https://input.relcfp.com/"
         },
         "id": "https://input.relcfp.com/",
         "entry": [
+            {
+                "title": "Reimagining Folklores in Contemporary South Asian Literature: Memory, Ecology, and Cultural Resistance",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/107081"
+                },
+                "author": {
+                    "name": "UPenn - cultural studies and historical approaches",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
+                },
+                "updated": "2026-11-28T12:30:00.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/107081",
+                "content": {
+                    "@type": "html",
+                    "#text": "Folklore is having a moment in South Asian writing, and it isn't a nostalgic one. Novelists, poets,\u2026"
+                }
+            },
             {
                 "title": "#CFP: Hidden Syllabi: Esotericism, Religion and Education \u2014 Call for Contributors",
                 "link": {
@@ -353,22 +369,6 @@
                 "content": {
                     "@type": "html",
                     "#text": "updated: Friday, November 20, 2026 - 10:30pmfull name / name of organization: English Literature\u2026"
-                }
-            },
-            {
-                "title": "Victorian Popular Literature and the Politics of Taste",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/110545"
-                },
-                "author": {
-                    "name": "UPenn - cultural studies and historical approaches",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
-                },
-                "updated": "2026-11-20T21:47:07.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/110545",
-                "content": {
-                    "@type": "html",
-                    "#text": "full name / name of organization: Victorian Studies Association of Ontario (VSAO) and Association of\u2026"
                 }
             },
             {
