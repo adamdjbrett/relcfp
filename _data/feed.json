@@ -12,13 +12,29 @@
                 "@rel": "alternate"
             }
         ],
-        "updated": "2026-11-28T12:30:00.000Z",
+        "updated": "2026-11-30T03:30:00.000Z",
         "author": {
             "name": "Multiple Authors",
             "uri": "https://input.relcfp.com/"
         },
         "id": "https://input.relcfp.com/",
         "entry": [
+            {
+                "title": "MELUS 2026 conference: Imaginaries and Insurgencies: Speculative Visions in Multiethnic Culture",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/108694"
+                },
+                "author": {
+                    "name": "UPenn - cultural studies and historical approaches",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
+                },
+                "updated": "2026-11-30T03:30:00.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/108694",
+                "content": {
+                    "@type": "html",
+                    "#text": "Call for Papers \u00b7 Annual Conference MELUS 2027 | Albuquerque, New Mexico \u201cImaginaries and\u2026"
+                }
+            },
             {
                 "title": "Reimagining Folklores in Contemporary South Asian Literature: Memory, Ecology, and Cultural Resistance",
                 "link": {
@@ -353,22 +369,6 @@
                 "content": {
                     "@type": "html",
                     "#text": "full name / name of organization: Society for Caribbean Pentecostal Theologycontact\u2026"
-                }
-            },
-            {
-                "title": "[UPDATE] CFP: \"Writing Scottish Japan\" Symposium in Tokyo",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/110537"
-                },
-                "author": {
-                    "name": "UPenn - cultural studies and historical approaches",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
-                },
-                "updated": "2026-11-21T03:30:00.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/110537",
-                "content": {
-                    "@type": "html",
-                    "#text": "updated: Friday, November 20, 2026 - 10:30pmfull name / name of organization: English Literature\u2026"
                 }
             },
             {
