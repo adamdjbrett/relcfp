@@ -12,13 +12,45 @@
                 "@rel": "alternate"
             }
         ],
-        "updated": "2026-11-30T03:30:00.000Z",
+        "updated": "2026-12-01T03:15:00.000Z",
         "author": {
             "name": "Multiple Authors",
             "uri": "https://input.relcfp.com/"
         },
         "id": "https://input.relcfp.com/",
         "entry": [
+            {
+                "title": "**DEADLINE EXTENDED** \u201cAcross Time and Space\u201d - Stony Brook University English/WGSS CFP, New York Graduate Conference",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/109238"
+                },
+                "author": {
+                    "name": "UPenn - cultural studies and historical approaches",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
+                },
+                "updated": "2026-12-01T03:15:00.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/109238",
+                "content": {
+                    "@type": "html",
+                    "#text": "Stony Brook University\u2019s English Graduate Department, in collaboration with the Women\u2019s, Gender, &amp;\u2026"
+                }
+            },
+            {
+                "title": "WHO CAN SPEAK FOR THE UNIVERSE? Ecological Posthumanism in English Studies",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/110421"
+                },
+                "author": {
+                    "name": "UPenn - Journals and Collections of Essays",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/journals-and-collections-of-essays"
+                },
+                "updated": "2026-11-30T18:45:00.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/110421",
+                "content": {
+                    "@type": "html",
+                    "#text": "updated: Monday, November 30, 2026 - 1:45pmfull name / name of organization: Kewin Anten Raj / PG\u2026"
+                }
+            },
             {
                 "title": "MELUS 2026 conference: Imaginaries and Insurgencies: Speculative Visions in Multiethnic Culture",
                 "link": {
@@ -292,22 +324,6 @@
                 }
             },
             {
-                "title": "James Baldwin and Black Childhood",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/110551"
-                },
-                "author": {
-                    "name": "UPenn - cultural studies and historical approaches",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
-                },
-                "updated": "2026-11-21T16:55:50.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/110551",
-                "content": {
-                    "@type": "html",
-                    "#text": "full name / name of organization: Amy Sonheim and Karen Chandlercontact\u2026"
-                }
-            },
-            {
                 "title": "El Esp\u00edritu y la Missio Dei: continuidades y discontinuidades en el pentecostalismo caribe\u00f1o",
                 "link": {
                     "@href": "https://call-for-papers.sas.upenn.edu/node/110550"
@@ -449,22 +465,6 @@
                 "content": {
                     "@type": "html",
                     "#text": "full name / name of organization: Confluence Journal of Multidisciplinary Studiescontact\u2026"
-                }
-            },
-            {
-                "title": "WHO CAN SPEAK FOR THE UNIVERSE? Ecological Posthumanism in English Studies",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/110421"
-                },
-                "author": {
-                    "name": "UPenn - Journals and Collections of Essays",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/journals-and-collections-of-essays"
-                },
-                "updated": "2026-11-19T22:45:00.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/110421",
-                "content": {
-                    "@type": "html",
-                    "#text": "updated: Thursday, November 19, 2026 - 5:45pmfull name / name of organization: Kewin Anten Raj / PG\u2026"
                 }
             },
             {
