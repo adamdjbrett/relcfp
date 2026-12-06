@@ -12,13 +12,29 @@
                 "@rel": "alternate"
             }
         ],
-        "updated": "2026-12-01T03:15:00.000Z",
+        "updated": "2026-12-05T00:00:00.000Z",
         "author": {
             "name": "Multiple Authors",
             "uri": "https://input.relcfp.com/"
         },
         "id": "https://input.relcfp.com/",
         "entry": [
+            {
+                "title": "#CFP: Lilith: A Feminist History Journal \u2014 2027 Issue",
+                "link": {
+                    "@href": "https://relcfp.com/cfp/2026/12/05/cfp-lilith-feminist-history-journal-2027/"
+                },
+                "author": {
+                    "name": "RELCFP",
+                    "uri": "https://relcfp.com"
+                },
+                "updated": "2026-12-05T00:00:00.000Z",
+                "id": "https://relcfp.com/cfp/2026/12/05/cfp-lilith-feminist-history-journal-2027/",
+                "content": {
+                    "@type": "html",
+                    "#text": "The Lilith editorial collective invites research articles in women's, feminist and gender history\u2026"
+                }
+            },
             {
                 "title": "**DEADLINE EXTENDED** \u201cAcross Time and Space\u201d - Stony Brook University English/WGSS CFP, New York Graduate Conference",
                 "link": {
@@ -865,22 +881,6 @@
                 "content": {
                     "@type": "html",
                     "#text": "The seventh Political Theologies conference will take place at New College, Oxford, April 5-7, 2027.\u2026"
-                }
-            },
-            {
-                "title": "#CFP: NABPR 2027 Annual Meeting \u2014 Faith, Health, and Human Flourishing",
-                "link": {
-                    "@href": "https://relcfp.com/2026/10/03/cfp-nabpr-raleigh-27/"
-                },
-                "author": {
-                    "name": "RELCFP",
-                    "uri": "https://relcfp.com"
-                },
-                "updated": "2026-10-03T15:35:05.000Z",
-                "id": "https://relcfp.com/2026/10/03/cfp-nabpr-raleigh-27/",
-                "content": {
-                    "@type": "html",
-                    "#text": "The National Association of Baptist Professors of Religion invites paper and panel proposals for its\u2026"
                 }
             },
             {
