@@ -54,9 +54,10 @@ footer .container { margin-bottom: 1.25rem; }
 .link__box a, .feed-card a { text-decoration: underline; text-underline-offset: .15em; }
 .feed { margin-top: 1.25rem; }
 .feed-card p { margin-top: .75rem; }
-#loadMore, .submission button { display: block; min-height: 44px; padding: .65rem 1.5rem; border: 2px solid #bb4430; border-radius: 2rem; background: transparent; }
+#loadMore, .submission button, .post__content .button-link { min-height: 44px; padding: .65rem 1.5rem; border: 2px solid #bb4430; border-radius: 2rem; background: transparent; }
+#loadMore, .submission button { display: block; }
 #loadMore { margin: 1.5rem auto 0; }
-#loadMore:hover, .submission button:hover { color: #fff; background: #bb4430; }
+#loadMore:hover, .submission button:hover, .post__content .button-link:hover { color: #fff; background: #bb4430; }
 [hidden] { display: none !important; }
 
 .container.h-entry { max-width: 1000px; }
@@ -68,6 +69,7 @@ footer .container { margin-bottom: 1.25rem; }
 .post__content ul, .post__content ol { padding-left: 1.5rem; }
 .post__content li { margin-bottom: .4rem; }
 .post__content a { color: #a33200; text-decoration: underline; text-underline-offset: .15em; }
+.post__content .button-link { display: inline-block; color: inherit; text-decoration: none; }
 .post__img { text-align: center; margin-bottom: 1.25rem; }
 .post__img img { max-height: 48rem; object-fit: contain; }
 .post__content table { width: 100%; table-layout: fixed; border-collapse: collapse; }
