@@ -12,13 +12,29 @@
                 "@rel": "alternate"
             }
         ],
-        "updated": "2026-12-10T18:45:00.000Z",
+        "updated": "2026-12-11T04:00:00.000Z",
         "author": {
             "name": "Multiple Authors",
             "uri": "https://input.relcfp.com/"
         },
         "id": "https://input.relcfp.com/",
         "entry": [
+            {
+                "title": "CfP- Plastic Reading: Catherine Malabou and the Future of Critique",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/111085"
+                },
+                "author": {
+                    "name": "UPenn - Theory",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/theory"
+                },
+                "updated": "2026-12-11T04:00:00.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/111085",
+                "content": {
+                    "@type": "html",
+                    "#text": "updated: Thursday, December 10, 2026 - 11:00pmfull name / name of organization: Louise Gorse /\u2026"
+                }
+            },
             {
                 "title": "Emerging scholarships in Literature and Cultural Studies",
                 "link": {
@@ -33,22 +49,6 @@
                 "content": {
                     "@type": "html",
                     "#text": "updated: Thursday, December 10, 2026 - 1:45pmfull name / name of organization: Amity University\u2026"
-                }
-            },
-            {
-                "title": "CfP- Plastic Reading: Catherine Malabou and the Future of Critique",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/111085"
-                },
-                "author": {
-                    "name": "UPenn - Theory",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/theory"
-                },
-                "updated": "2026-12-10T15:55:03.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/111085",
-                "content": {
-                    "@type": "html",
-                    "#text": "updated: Thursday, December 10, 2026 - 11:00pmfull name / name of organization: Louise Gorse /\u2026"
                 }
             },
             {
