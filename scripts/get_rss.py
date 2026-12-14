@@ -20,14 +20,14 @@ JSON_FILE = Path("_data/feed.json")
 OLD_XML_FILE = Path("_data/old_feed.xml")
 RUNLOG_FILE = Path("docs/RUNLOG.md")
 FEED_FRONT_MATTER = '---\nlayout: null\npermalink: /feed.xml\nsitemap: false\n---\n'
-PRIMARY_FEED_URL = "https://input-relcfp.netlify.app/feed.xml"
+PRIMARY_FEED_URL = "https://input.relcfp.com/feed.xml"
 FALLBACK_FEED_URLS = (
-    "https://input.relcfp.com/feed.xml",
+    "https://input-relcfp.netlify.app/feed.xml",
 )
 REQUEST_TIMEOUT = (15, 60)
 REQUEST_HEADERS = {
     "User-Agent": (
-        "Mozilla/5.0 (compatible; RELCFPFeedBot/1.0; +https://relcfp.com)"
+        "Mozilla/5.0 (compatible; RELCFPFeedBot/1.0; +https://www.relcfp.com)"
     ),
     "Accept": "application/atom+xml,application/xml,text/xml;q=0.9,*/*;q=0.8",
     "Accept-Language": "en-US,en;q=0.9",

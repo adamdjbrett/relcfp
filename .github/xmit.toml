@@ -1,0 +1,36 @@
+404 = "404.html"
+
+[[redirects]]
+from = "^/posts/page.*$"
+to = "/posts/"
+permanent = true
+
+[[redirects]]
+from = "^/tag\\.html$"
+to = "/tag/"
+permanent = true
+
+[[headers]]
+on = "^/firehose\\.xml$"
+name = "Content-Type"
+value = "application/atom+xml; charset=utf-8"
+
+[[headers]]
+on = "^/feed\\.rss$"
+name = "Content-Type"
+value = "application/rss+xml; charset=utf-8"
+
+[[headers]]
+on = "^/feed\\.json$"
+name = "Content-Type"
+value = "application/feed+json; charset=utf-8"
+
+[[headers]]
+on = "^/twtxt\\.txt$"
+name = "Content-Type"
+value = "text/plain; charset=utf-8"
+
+[[headers]]
+on = "^/humans\\.txt$"
+name = "Content-Type"
+value = "text/plain; charset=utf-8"

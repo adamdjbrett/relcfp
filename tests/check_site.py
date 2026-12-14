@@ -78,7 +78,7 @@ for page in site.rglob('*.html'):
         metadata_pages += 1
         profiles = [a for tag, a in html.elements if tag == 'a'
                     and {'u-uid', 'p-name', 'p-org'} <= set(a.get('class', '').split())]
-        assert len(profiles) == 1 and profiles[0]['href'] == 'https://relcfp.com/', page
+        assert len(profiles) == 1 and profiles[0]['href'] == 'https://www.relcfp.com/', page
         assert len(html.json_ld) == 1, page
         data = html.json_ld[0]
         assert data['@context'] == 'https://schema.org', page
@@ -87,7 +87,7 @@ for page in site.rglob('*.html'):
         assert len({node['@id'] for node in graph}) == len(graph), page
         assert {'Organization', 'WebSite'} <= nodes.keys(), page
         webpage = next(node for node in graph if node['@type'] in ('WebPage', 'AboutPage', 'CollectionPage'))
-        assert webpage['url'].startswith('https://relcfp.com/'), page
+        assert webpage['url'].startswith('https://www.relcfp.com/'), page
         meta = {}
         for tag, attrs in html.elements:
             if tag == 'meta':
@@ -174,15 +174,15 @@ assert all(channel.findtext(key) for key in ['title', 'link', 'description'])
 rss_items = channel.findall('item')
 json_feed = json.loads((site / 'feed.json').read_text())
 assert json_feed['version'] == 'https://jsonfeed.org/version/1.1'
-assert json_feed['feed_url'] == 'https://relcfp.com/feed.json'
+assert json_feed['feed_url'] == 'https://www.relcfp.com/feed.json'
 items = json_feed['items']
 post_urls = {a['href'] for _, a in archive.elements if a.get('class') == 'u-url' and a.get('href', '').startswith('/')}
-assert {item['url'].removeprefix('https://relcfp.com') for item in items} == post_urls
+assert {item['url'].removeprefix('https://www.relcfp.com') for item in items} == post_urls
 assert len(rss_items) == len(items) == len({item['id'] for item in items}) == len(post_urls)
 for rss_item, item in zip(rss_items, items):
     assert rss_item.findtext('title') == item['title']
     assert rss_item.findtext('guid') == item['id'] == item['url']
-    assert item['url'].startswith('https://relcfp.com/')
+    assert item['url'].startswith('https://www.relcfp.com/')
     assert isinstance(item['content_text'], str)
     assert datetime.fromisoformat(item['date_published']).tzinfo
     assert parsedate_to_datetime(rss_item.findtext('pubDate')).tzinfo
@@ -197,8 +197,8 @@ assert ET.parse(site / 'feed.xml').getroot().tag == '{http://www.w3.org/2005/Ato
 atom = {'a': 'http://www.w3.org/2005/Atom'}
 firehose = ET.parse(site / 'firehose.xml').getroot()
 assert firehose.tag == '{http://www.w3.org/2005/Atom}feed'
-assert firehose.findtext('a:id', namespaces=atom) == 'https://relcfp.com/firehose.xml'
-assert firehose.find('a:link[@rel="self"]', atom).attrib['href'] == 'https://relcfp.com/firehose.xml'
+assert firehose.findtext('a:id', namespaces=atom) == 'https://www.relcfp.com/firehose.xml'
+assert firehose.find('a:link[@rel="self"]', atom).attrib['href'] == 'https://www.relcfp.com/firehose.xml'
 assert datetime.fromisoformat(firehose.findtext('a:updated', namespaces=atom)).tzinfo
 
 
@@ -232,7 +232,7 @@ for entry in combined_entries:
             assert not re.search(r'&(?!#\d+;|#x[0-9A-Fa-f]+;|[A-Za-z][A-Za-z0-9]+;)',
                                  content.text or ''), entry_url(entry)
 assert any(tag == 'a' and attrs.get('href') == '/firehose.xml' for tag, attrs in home.elements)
-assert 'https://relcfp.com/firehose.xml' not in (site / 'sitemap.xml').read_text()
+assert 'https://www.relcfp.com/firehose.xml' not in (site / 'sitemap.xml').read_text()
 for path in ['feed.xml', 'firehose.xml']:
     assert '<?xml-stylesheet' not in (site / path).read_text(), path
 contributors = json.loads(Path('_data/contributors.json').read_text())

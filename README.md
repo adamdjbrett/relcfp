@@ -1,3 +1,5 @@
+[![Deploy to xmit](https://github.com/adamdjbrett/relcfp/actions/workflows/xmit-deploy.yml/badge.svg?branch=main)](https://github.com/adamdjbrett/relcfp/actions/workflows/xmit-deploy.yml)
+
 [![Support Ukraine Badge](https://bit.ly/support-ukraine-now)](https://github.com/support-ukraine/support-ukraine) [![Jekyll](https://img.shields.io/badge/built%20for-Jekyll-red.svg)](https://jekyllrb.com/) [![Daily rebuild](https://github.com/adamdjbrett/relcfp/actions/workflows/cronjob.yml/badge.svg)](https://github.com/adamdjbrett/relcfp/actions/workflows/cronjob.yml)
 [![Netlify Status](https://api.netlify.com/api/v1/badges/5c53356c-5f0f-45a4-9d4c-6beb309f66ee/deploy-status)](https://app.netlify.com/sites/relcfp/deploys)
 # Religion Call for Papers | RELCFP
@@ -17,7 +19,8 @@ Made with [contrib.rocks](https://contrib.rocks).
 
 ## Development
 
-Use Ruby 3.3.6 (see `.ruby-version`) and Node.js with npm. The site deploys on Netlify.
+Use Ruby 3.3.6 (see `.ruby-version`) and Node.js with npm. GitHub Actions deploys the site to www.relcfp.com on xmit team 268. The input.relcfp.com feed has a separate deployment on the same team.
+Keep the Netlify form active while `RELCFP_FORM_URL` points to https://relcfp.netlify.app/submission/. Verify form receipt before retiring Netlify.
 
 ```sh
 bundle config set --local path vendor/bundle
@@ -132,3 +135,5 @@ Root files are limited to conventional project/build entry points and the favico
 The Python requirements are in `scripts/requirements.txt`; maintenance logs and
 historical theme material are under `docs/`. Pagefind's default glob and indexed
 content boundaries replace the redundant root configuration file.
+
+Thanks to [xmit.co](https://xmit.co) for hosting.

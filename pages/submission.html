@@ -15,7 +15,8 @@ section_id: submission
         All submissions are reviewed before posting.</p>
       </div>
         <div class="submission-form">
-          <form name="fileForm" method="POST" enctype="multipart/form-data" data-netlify="true">
+          <form name="fileForm" method="POST" enctype="multipart/form-data" {% if site.data.xmit.form_url %}action="{{ site.data.xmit.form_url | escape }}"{% else %}data-netlify="true"{% endif %}>
+            <input type="hidden" name="form-name" value="fileForm"/>
             <label>
               <span>Name</span>
               <input autocomplete="name" name="name" placeholder="Name" type="text"/>
@@ -36,6 +37,8 @@ section_id: submission
             </p>
             <button>Submit</button>
           </form>
+          <p>If the form does not confirm receipt, email your call and any attachment to
+            <a href="mailto:{{ site.email }}">{{ site.email }}</a>.</p>
         </div>
     </div>
 

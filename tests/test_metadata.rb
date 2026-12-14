@@ -27,7 +27,7 @@ end
 
 data = metadata.call(base)
 check.call(data["description"] == "A & B with markup", "Description must be plain text")
-check.call(data["url"] == "https://relcfp.com/preview/example/", "Lost baseurl")
+check.call(data["url"] == "https://www.relcfp.com/preview/example/", "Lost baseurl")
 check.call(data["authors"][0]["type"] == "Organization", "Site author is an organization")
 raw = render.call("{{ page | page_metadata | metadata_json }}", base)
 check.call(!raw.include?("\n"), "JSON-LD must be compact")
@@ -50,7 +50,7 @@ article = data["schema"]["@graph"].find { |node| node["@type"] == "BlogPosting" 
 check.call(data["canonical"] == article["isBasedOn"] && data["canonical"] == "https://source.example/call/", "Lost source canonical")
 check.call(article["url"] == data["url"], "Source replaced the curated post identity")
 check.call(article["author"][0]["url"] == "https://example.org/author", "Lost author URL")
-check.call(article["image"] == "https://relcfp.com/preview/cover.png" && data["image_alt"] == 'A "cover"', "Incorrect image metadata")
+check.call(article["image"] == "https://www.relcfp.com/preview/cover.png" && data["image_alt"] == 'A "cover"', "Incorrect image metadata")
 check.call(Time.iso8601(article["dateModified"]) == Time.iso8601("2026-11-15T09:00:00Z") && article["inLanguage"] == "fr-FR", "Lost modified date or language")
 check.call(article["keywords"] == ["religion", "theology"], "Lost tags")
 
