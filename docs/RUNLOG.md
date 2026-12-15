@@ -1,25 +1,25 @@
 # RUNLOG
 
 ## Summary
-- Started: `2026-12-15T03:09:54+00:00`
-- Completed: `2026-12-15T03:09:55+00:00`
+- Started: `2026-12-15T06:43:25+00:00`
+- Completed: `2026-12-15T06:43:26+00:00`
 - Status: `success`
 - Content changed: `true`
 - Feed URL: `https://input.relcfp.com/feed.xml`
-- GitHub event: `schedule`
+- GitHub event: `workflow_dispatch`
 - GitHub actor: `adamdjbrett`
 - GitHub ref: `main`
-- Feed updated timestamp: `2026-12-09T00:00:00.000Z`
-- Feed entry count: `37`
+- Feed updated timestamp: `2026-12-11T04:00:00.000Z`
+- Feed entry count: `87`
 
 ## Events
-- `2026-12-15T03:09:54+00:00` Backed up existing feed.xml to old_feed.xml.
-- `2026-12-15T03:09:54+00:00` Fetching primary feed with requests from https://input.relcfp.com/feed.xml.
-- `2026-12-15T03:09:55+00:00` primary requests status: 200
-- `2026-12-15T03:09:55+00:00` Fetched primary feed with requests.
-- `2026-12-15T03:09:55+00:00` Parsed feed successfully with 37 entries.
-- `2026-12-15T03:09:55+00:00` Files are different.
-- `2026-12-15T03:09:55+00:00` Updated feed.xml and _data/feed.json.
+- `2026-12-15T06:43:25+00:00` Backed up existing feed.xml to old_feed.xml.
+- `2026-12-15T06:43:25+00:00` Fetching primary feed with requests from https://input.relcfp.com/feed.xml.
+- `2026-12-15T06:43:26+00:00` primary requests status: 200
+- `2026-12-15T06:43:26+00:00` Fetched primary feed with requests.
+- `2026-12-15T06:43:26+00:00` Parsed feed successfully with 87 entries.
+- `2026-12-15T06:43:26+00:00` Files are different.
+- `2026-12-15T06:43:26+00:00` Updated feed.xml and _data/feed.json.
 
 ## Errors
 - None
