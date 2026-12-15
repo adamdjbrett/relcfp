@@ -3,7 +3,7 @@ set -euo pipefail
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-site=https://www.relcfp.com
+site=https://relcfp.com
 
 check_url() {
   local url=$1 expected=$2 actual status
@@ -24,7 +24,7 @@ check_url() {
 }
 
 verify() {
-  check_url 'https://relcfp.com/about/?check=deploy' "301 $site/about/?check=deploy" || return 1
+  check_url 'https://www.relcfp.com/about/?check=deploy' "301 $site/about/?check=deploy" || return 1
   check_url "$site/" '200 ' || return 1
   grep -Fq "$site" "$work/body" || { echo "Production URL missing from homepage"; return 1; }
   check_url "$site/submission/" '200 ' || return 1

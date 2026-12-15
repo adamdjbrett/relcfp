@@ -5,7 +5,7 @@ sitemap: false
 ---
 /* TEAM */
 Religion Call for Papers (RELCFP)
-Site: https://www.relcfp.com/
+Site: https://relcfp.com/
 Contact: contact@relcfp.com
 {% for person in site.data.contributors.humans %}
 Name: {{ person.name }}

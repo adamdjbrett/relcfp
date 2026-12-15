@@ -19,8 +19,8 @@ Made with [contrib.rocks](https://contrib.rocks).
 
 ## Development
 
-Use Ruby 3.3.6 (see `.ruby-version`) and Node.js with npm. GitHub Actions deploys the site to www.relcfp.com on xmit team 268. The input.relcfp.com feed has a separate deployment on the same team.
-Keep the Netlify form active while `RELCFP_FORM_URL` points to https://relcfp.netlify.app/submission/. Verify form receipt before retiring Netlify.
+Use Ruby 3.3.6 (see `.ruby-version`) and Node.js with npm. GitHub Actions deploys the site to relcfp.com on xmit team 268. The input.relcfp.com feed has a separate deployment on the same team.
+The submission form posts to Formspree. The endpoint is the `RELCFP_FORM_URL` repository variable.
 
 ```sh
 bundle config set --local path vendor/bundle
