@@ -5,10 +5,17 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 site=https://relcfp.com
 
+# Cloudflare sometimes answers 403 to GitHub's runners. When it does, ask xmit
+# for the same URL directly, so the deploy is still checked.
 check_url() {
   local url=$1 expected=$2 actual status
-  if actual=$(curl -sS --connect-timeout 5 --max-time 10 -o "$work/body" \
+  if actual=$(curl -sS -D "$work/headers" --connect-timeout 5 --max-time 10 -o "$work/body" \
     -w '%{http_code} %{redirect_url}' "$url"); then
+    if [[ "$actual" == '403 ' && "${GITHUB_ACTIONS:-}" == true ]] && grep -iq '^cf-ray:' "$work/headers"; then
+      echo "::warning::Cloudflare returned 403 for $url on this runner. Checking xmit directly."
+      actual=$(curl -sS --connect-to "::${XMIT_TEAM:-268}.xmit.co:" --connect-timeout 5 --max-time 10 \
+        -o "$work/body" -w '%{http_code} %{redirect_url}' "$url") || return 1
+    fi
     if [[ "$actual" != "$expected" ]]; then
       echo "$url returned $actual (expected $expected)"
       return 1
@@ -24,7 +31,7 @@ check_url() {
 }
 
 verify() {
-  check_url 'https://www.relcfp.com/about/?check=deploy' "301 $site/about/?check=deploy" || return 1
+  check_url "${site/:\/\//://www.}/about/" "301 $site/about/" || return 1
   check_url "$site/" '200 ' || return 1
   grep -Fq "$site" "$work/body" || { echo "Production URL missing from homepage"; return 1; }
   check_url "$site/submission/" '200 ' || return 1

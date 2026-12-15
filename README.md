@@ -118,7 +118,7 @@ The production build publishes every curated post in three formats:
 The imported feed remains at `/feed.xml`, and the existing curated Atom feed at
 `/posts/feed.atom`. The Atom feeds are published without an XSL stylesheet.
 Feed templates have no HTML layout
-and are excluded from the sitemap. Netlify sets the feed content types.
+and are excluded from the sitemap. `.github/xmit.toml` sets the feed content types.
 
 [Firehose Atom](https://relcfp.com/firehose.xml) combines both Atom feeds on every
 Jekyll build, newest updates first. Entries linking to the same URL are included

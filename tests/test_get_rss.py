@@ -156,7 +156,7 @@ class GetRssTests(unittest.TestCase):
             result = fetch_feed_xml(
                 (
                     "https://input.relcfp.com/feed.xml",
-                    "https://input-relcfp.netlify.app/feed.xml",
+                    "https://fallback.example/feed.xml",
                 ),
                 run_log,
             )
@@ -164,7 +164,7 @@ class GetRssTests(unittest.TestCase):
         self.assertEqual(result, xml_text)
         self.assertEqual(mock_requests.call_count, 2)
         mock_requests.assert_any_call("https://input.relcfp.com/feed.xml")
-        mock_requests.assert_any_call("https://input-relcfp.netlify.app/feed.xml")
+        mock_requests.assert_any_call("https://fallback.example/feed.xml")
         mock_curl.assert_called_once_with("https://input.relcfp.com/feed.xml")
         self.assertTrue(
             any("primary requests returned status 403" in entry for entry in run_log.errors)

@@ -21,9 +21,6 @@ OLD_XML_FILE = Path("_data/old_feed.xml")
 RUNLOG_FILE = Path("docs/RUNLOG.md")
 FEED_FRONT_MATTER = '---\nlayout: null\npermalink: /feed.xml\nsitemap: false\n---\n'
 PRIMARY_FEED_URL = "https://input.relcfp.com/feed.xml"
-FALLBACK_FEED_URLS = (
-    "https://input-relcfp.netlify.app/feed.xml",
-)
 REQUEST_TIMEOUT = (15, 60)
 REQUEST_HEADERS = {
     "User-Agent": (
@@ -446,7 +443,7 @@ def main() -> None:
         run_log.log("No existing feed.xml found before fetch.")
 
     try:
-        downloaded_xml = fetch_feed_xml((PRIMARY_FEED_URL, *FALLBACK_FEED_URLS), run_log)
+        downloaded_xml = fetch_feed_xml((PRIMARY_FEED_URL,), run_log)
         normalized_xml = normalize_xml_text(downloaded_xml)
         feed_data = convert_xml_to_feed_data(normalized_xml)
         run_log.feed_entries = len(ensure_list(feed_data.get("feed", {}).get("entry")))
