@@ -34,9 +34,3 @@ value = "text/plain; charset=utf-8"
 on = "^/humans\\.txt$"
 name = "Content-Type"
 value = "text/plain; charset=utf-8"
-
-# Temporary Safari connectivity diagnostic: invalidate cached HTTP/3 alternatives.
-[[headers]]
-on = "^/.*$"
-name = "Alt-Svc"
-value = "clear"
