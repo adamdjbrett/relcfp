@@ -10,5 +10,5 @@ loadMoreBtn.onclick = () => {
   });
   currentItem += 3;
   loadMoreBtn.hidden = currentItem >= boxes.length;
-  firstNewPost.querySelector('a[href]').focus();
+  firstNewPost.querySelector('a.u-uid').focus();
 };

@@ -1,23 +1,18 @@
-<div class="container">
-      <div class="pagination">
-          <div class="previous">
-              {% if page.previous.url %}
-                  <a href="{{page.previous.url}}" class="previous__btn"><h3>&#x2190; Previous Post</h3></a>
-                  <a href="{{page.previous.url}}" class="previous__btn-mobile"><h3>&#x2190; Previous</h3></a>
-                  <!-- use this if you want to display title page -->
-                  <p>&laquo; {{page.previous.title}} &raquo;</p> 
-                  <span class="posts__time">{{page.date | date_to_long_string}}</span>
-              {% endif %}
-          </div>
-          <div class="next">
-              {% if page.next.url %}	
-              <a href="{{page.next.url}}" class="next__btn"><h3>Next Post	&#8594;</h3></a>
-              <a href="{{page.next.url}}" class="next__btn-mobile"><h3>Next &#8594;</h3></a>
-              <!-- use this if you want to display title page -->
-
-              <p>&laquo; {{page.next.title}} &raquo;</p> 
-              <span class="posts__time">{{page.date | date_to_long_string}}</span>
-              {% endif %}
-          </div>
-      </div>
-</div>
+{% if page.previous.url or page.next.url %}
+<nav class="container pagination" aria-label="Post navigation">
+    {% if page.previous.url %}
+    <a class="previous" href="{{ page.previous.url | relative_url }}" rel="prev">
+        <h3>← Previous<span> Post</span></h3>
+        <p>&laquo; {{ page.previous.title | escape }} &raquo;</p>
+        <time datetime="{{ page.previous.date | date_to_xmlschema }}">{{ page.previous.date | date_to_long_string }}</time>
+    </a>
+    {% endif %}
+    {% if page.next.url %}
+    <a class="next" href="{{ page.next.url | relative_url }}" rel="next">
+        <h3>Next<span> Post</span> →</h3>
+        <p>&laquo; {{ page.next.title | escape }} &raquo;</p>
+        <time datetime="{{ page.next.date | date_to_xmlschema }}">{{ page.next.date | date_to_long_string }}</time>
+    </a>
+    {% endif %}
+</nav>
+{% endif %}

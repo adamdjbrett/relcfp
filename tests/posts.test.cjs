@@ -10,7 +10,10 @@ for (const count of [0, 3, 6, 7, 8, 9, 10, 215]) {
     let focusedPost;
     const boxes = Array.from({ length: count }, (_, index) => ({
       hidden: false,
-      querySelector: () => ({ focus: () => { focusedPost = index; } }),
+      querySelector: selector => {
+        assert.equal(selector, 'a.u-uid');
+        return { focus: () => { focusedPost = index; } };
+      },
     }));
     runInNewContext(source, {
       document: { querySelector: () => button, querySelectorAll: () => boxes },

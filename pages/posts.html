@@ -24,7 +24,7 @@ permalink: "/posts/"
                     <img loading="lazy" decoding="async" width="400" height="250" class="post__img u-featured" src="https://wsrv.nl/?url={{ image | cgi_escape | escape }}&amp;w=400&amp;output=webp" alt="{{ post.image.alt | default: post.title | escape }}"/>
                 </a>
             </div>
-            <h3 class="p-name">{{post.title | escape}}</h3>
+            <h3 class="p-name"><a class="u-url u-uid" href="{{post.url}}">{{post.title | escape}}</a></h3>
             <p class="p-summary">{{post.description | default: post.excerpt | strip_html | truncatewords:"30" | escape}}</p>
             
             <div class="post__tag">
@@ -33,9 +33,7 @@ permalink: "/posts/"
                 {%- endfor -%}
             </div>
             
-            <div class="link__box">
-                <a class="u-url u-uid" href="{{post.url}}">Read More</a>
-            </div>
+            <div class="link__box" aria-hidden="true">Read More</div>
         </article>
         {% endfor %}
     </div>

@@ -41,7 +41,18 @@ footer .container { margin-bottom: 1.25rem; }
 .footer__copywrite p + p { margin-top: .5rem; }
 
 .cards__grid, .feed { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
-.card__item, .feed-card { padding: 1.25rem; border: 1px solid #012044; border-radius: 5px; box-shadow: 2px 4px 16px #ddd; }
+.card__item, .feed-card { position: relative; isolation: isolate; padding: 1.25rem; border: 1px solid #012044; border-radius: 5px; box-shadow: 2px 4px 16px #ddd; }
+/* Extend the post link to the card edge. Keep other links independently usable. */
+:is(.card__item, .feed-card) a.u-uid::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  border-radius: 5px;
+}
+:is(.card__item, .feed-card) a:not(.u-uid) { position: relative; z-index: 2; }
+:is(.card__item, .feed-card) a.u-uid:hover::after { box-shadow: inset 0 0 0 2px #bb4430; }
+:is(.card__item, .feed-card) a.u-uid:focus-visible::after { outline: 2px solid #bb4430; outline-offset: 4px; }
 .card__item { display: flex; flex-direction: column; }
 .card__item img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: contain; background: #fff; }
 .card__item h3 { margin-top: .25rem; }
@@ -51,7 +62,7 @@ footer .container { margin-bottom: 1.25rem; }
 .cards__grid .post__tag { margin-block: .5rem; }
 .cards__grid .post__tag a { display: inline-block; }
 .link__box { margin-top: auto; padding-top: .75rem; }
-.link__box a, .feed-card a { text-decoration: underline; text-underline-offset: .15em; }
+.link__box, .feed-card a { text-decoration: underline; text-underline-offset: .15em; }
 .feed { margin-top: 1.25rem; }
 .feed-card p { margin-top: .75rem; }
 #loadMore, .submission button, .post__content .button-link { min-height: 44px; padding: .65rem 1.5rem; border: 2px solid #bb4430; border-radius: 2rem; background: transparent; }
@@ -82,10 +93,12 @@ footer .container { margin-bottom: 1.25rem; }
 .author__links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .75rem; }
 .author__links a { text-decoration: underline; }
 .pagination { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.pagination .next { text-align: right; }
+.pagination a { padding: clamp(.5rem, 2vw, 1.25rem); border: 1px solid #012044; border-radius: 5px; }
+.pagination a:hover, .pagination a:focus-visible { border-color: #bb4430; background: #fff8f6; }
+.pagination .next { grid-column: 2; text-align: right; }
 .pagination p { font-size: .875rem; }
-.pagination span { font-size: .75rem; }
-.previous__btn, .next__btn { display: none; }
+.pagination time { font-size: .75rem; }
+.pagination h3 span { display: none; }
 
 .submission__content { max-width: 44rem; margin-inline: auto; }
 .submission-form { margin-top: 1.25rem; }
@@ -102,6 +115,10 @@ footer .container { margin-bottom: 1.25rem; }
 .not-found { max-width: 40rem; text-align: center; }
 .not-found h2 { font-size: clamp(3rem, 10vw, 5rem); }
 
+@media (max-width: 479px) {
+  .pagination { grid-template-columns: minmax(0, 1fr); }
+  .pagination .next { grid-column: 1; }
+}
 @media (max-width: 374px) {
   .navbar a { flex-basis: calc(50% - .75rem); justify-content: center; }
 }
@@ -109,8 +126,7 @@ footer .container { margin-bottom: 1.25rem; }
   .cards__grid, .feed, .tags__items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tag__list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .author__details { grid-template-columns: 8rem minmax(0, 1fr); align-items: center; }
-  .previous__btn, .next__btn { display: inline-block; }
-  .previous__btn-mobile, .next__btn-mobile { display: none; }
+  .pagination h3 span { display: inline; }
 }
 @media (min-width: 1000px) {
   .cards__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
