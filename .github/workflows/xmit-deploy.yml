@@ -114,3 +114,53 @@ jobs:
       - run: bash .github/check-live.sh
         env:
           RELEASE_SHA: ${{ needs.deploy.outputs.sha || github.sha }}
+
+  refresh-mirrors:
+    name: Refresh mirrors after post changes
+    needs: [deploy, verify]
+    if: >-
+      always() && !cancelled() && github.event_name == 'push' &&
+      github.ref == 'refs/heads/main' && needs.deploy.result == 'success' &&
+      (needs.verify.result == 'success' || needs.verify.result == 'skipped') &&
+      vars.XMIT_TEAM != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Check whether published post sources changed
+        id: posts
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [[ "$BEFORE" =~ ^0+$ ]]; then
+            # First push of a branch: compare with an empty tree.
+            before=$(git hash-object -t tree /dev/null)
+          else
+            git fetch --no-tags --depth=1 origin "$BEFORE"
+            before=$BEFORE
+          fi
+          status=0
+          git diff --quiet "$before" HEAD -- _posts/ || status=$?
+          case "$status" in
+            0) echo 'changed=false' >> "$GITHUB_OUTPUT" ;;
+            1) echo 'changed=true' >> "$GITHUB_OUTPUT" ;;
+            *) exit "$status" ;;
+          esac
+      - name: Trigger both mirror deployments
+        if: steps.posts.outputs.changed == 'true'
+        env:
+          # Prefer a fine-grained token limited to Actions: write on the two mirrors.
+          GH_TOKEN: ${{ secrets.RELCFP_MIRROR_TOKEN || secrets.MY_GITHUB_TOKEN }}
+        run: |
+          if [[ -z "$GH_TOKEN" ]]; then
+            echo '::error::Set RELCFP_MIRROR_TOKEN with Actions: write on alt.relcfp.com and input.relcfp.com.'
+            exit 1
+          fi
+          failed=0
+          gh workflow run pages.yml --repo adamdjbrett/alt.relcfp.com --ref main || failed=1
+          gh workflow run scheduled_build.yml --repo adamdjbrett/input.relcfp.com --ref main -f verify_only=false || failed=1
+          exit "$failed"
