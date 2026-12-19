@@ -1,0 +1,35 @@
+name: Check feed access after routing change
+on:
+  push:
+    branches: [diagnostics/apple-navigation-20261218]
+    paths: [.github/workflows/relcfp-feed-check.yml]
+permissions: {}
+jobs:
+  feeds:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - name: Read public feeds using the configured reader identities
+        run: |
+          node --input-type=module <<'JS'
+          import {writeFileSync} from 'node:fs';
+          for (const [file, url, headers] of [
+            ['main.xml', 'https://relcfp.com/posts/feed.atom', {'user-agent':'m10y-input.relcfp.com'}],
+            ['input.xml', 'https://input.relcfp.com/feed.xml', {'user-agent':'Mozilla/5.0 (compatible; RELCFPFeedBot/1.0; +https://relcfp.com)', 'accept':'application/atom+xml,application/xml,text/xml;q=0.9,*/*;q=0.8', 'accept-language':'en-US,en;q=0.9', 'cache-control':'no-cache', 'pragma':'no-cache'}]
+          ]) {
+            const res=await fetch(url,{headers, signal:AbortSignal.timeout(20000)});
+            const body=await res.text();
+            console.log(url,res.status,res.headers.get('content-type'),res.headers.get('cf-ray'),body.length);
+            if(!res.ok) process.exitCode=1;
+            writeFileSync(file,body);
+          }
+          JS
+          python3 - <<'PY'
+          from xml.etree import ElementTree as ET
+          for name in ["main.xml","input.xml"]:
+              root = ET.parse(name)
+              entries=root.findall("{http://www.w3.org/2005/Atom}entry")
+              assert entries
+              doc=ET.tostring(root)
+              print(name, len(entries), 'entries; WGSJ=', b'wgsj-national' in doc, 'UC=', b'public-philosophy-in-theory' in doc)
+          PY
