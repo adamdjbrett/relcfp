@@ -40,7 +40,7 @@ jobs:
           let input = "https://input.relcfp.com"
           let alt = "https://alt.relcfp.com"
           let post = "/cfp/2026/12/18/cfp-wgsj-national-conference-2027/"
-          let urls = [main+"/", main+"/about/", main+post, main+"/pagefind/pagefind-ui.js", input+"/", input+"/xmit-release.txt", alt+"/",alt+post]
+          let urls = [main+"/", input+"/", alt+"/"]
           final class Metrics: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
               func urlSession(_ session: URLSession, task: URLSessionTask, didFinishCollecting metrics: URLSessionTaskMetrics) {
                   for m in metrics.transactionMetrics {
@@ -69,7 +69,6 @@ jobs:
               session.invalidateAndCancel()
           }
           
-          network(false)
           network(true)
           final class Reader: NSObject, WKNavigationDelegate {
               var outcome = ""
@@ -120,30 +119,15 @@ jobs:
           }
           inspect(main+"/")
           inspect("",anchor:main+"/about/")
+          inspect(main+post)
+          inspect(input+"/")
+          inspect(alt+post)
+          for n in ["tiny","long","small","mid","large","larger","both","nocache","cache","novary"] {
+              inspect(main+"/webkit-check-1218/"+n+".html")
+          }
+          inspect(main+"/webkit-check-1218/small.html?2",mode:"identity")
+          inspect(main+"/webkit-check-1218/long.html?2",mode:"identity")
           inspect(main+"/about/")
           inspect(main+"/")
-          inspect("",anchor:main+"/about/")
-          inspect(main+post)
-          inspect(main+"/posts/")
-          inspect(main+"/xmit-release.txt")
-          inspect(input+"/")
-          inspect(input+"/about/")
-          inspect(input+"/xmit-release.txt")
-          inspect(alt+post)
-          inspect(main+"/cfp/2026/12/18/cfp-public-philosophy-in-theory-and-practice-2027/")
-          inspect(main+"/pagefind/pagefind-ui.js")
-          inspect(main+"/2026/11/04/cfp-ehs-how-to-think-about-conversion/")
-          inspect(main+"/pagefind/pagefind-ui.css")
-          inspect(main+"/robots.txt")
-          inspect(main+"/about/index.html")
-          inspect(main+"/about")
-          for mode in ["identity","gzip","br","default"] {
-              print("request encoding "+mode)
-              inspect(main+"/about/?encoding="+mode,mode:mode)
-              inspect(input+"/?encoding="+mode,mode:mode)
-          }
-          inspect(main+"/")
-          inspect("",anchor:main+post)
-          inspect(input+"/")
           SWIFT
           xcrun swift "$RUNNER_TEMP/relcfp.swift"
