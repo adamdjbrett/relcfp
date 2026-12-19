@@ -96,6 +96,8 @@ jobs:
           config.websiteDataStore = .nonPersistent()
           let web = WKWebView(frame:NSRect(x:0,y:0,width:393,height:852),configuration:config)
           web.navigationDelegate = observer
+          var failures = 0
+          var feeds = 0
           func inspect(_ url:String, anchor:String? = nil, mode:String="default") {
               observer.outcome = ""
               if let suffix = anchor {
@@ -113,9 +115,20 @@ jobs:
               var done = false
               web.evaluateJavaScript("[location.href,document.contentType,document.documentElement?.tagName,document.getElementsByTagNameNS('http://www.w3.org/2005/Atom','entry').length,document.documentElement?.textContent?.length,performance.getEntriesByType('navigation')[0]?.nextHopProtocol,performance.getEntriesByType('navigation')[0]?.encodedBodySize,document.documentElement?.outerHTML.slice(0,120),document.documentElement?.textContent.includes('WGSJ'),document.querySelectorAll('parsererror').length].join(' | ')") { val,err in
                   print("    \(observer.outcome) \(String(describing:val ?? "no DOM")) \(err?.localizedDescription ?? "")")
+                  if (anchor ?? url).contains("/feed.xml") {
+                      let report = val as? String ?? ""
+                      let fields = report.components(separatedBy:" | ")
+                      if fields.count < 10 || fields[1] != "application/xml" || fields[2] != "feed" || (Int(fields[3]) ?? 0) == 0 || fields.last != "0" || observer.outcome != "loaded" {
+                          print("FEED FAILURE: \(anchor ?? url)")
+                          failures += 1
+                      } else {
+                          feeds += 1
+                      }
+                  }
                   done=true
               }
               waitUntil(2){done}
+              if !done {failures += 1}
           }
           
           let feed=input+"/feed.xml"
@@ -125,9 +138,18 @@ jobs:
           inspect(feed+"?probe=identity",mode:"identity")
           inspect(input+"/about/")
           inspect(feed+"?probe=br",mode:"br")
+          inspect(feed+"?probe=gzip",mode:"gzip")
           inspect(feed)
           inspect(input+"/")
           inspect("",anchor:feed)
           inspect(feed)
+          
+          print("Valid XML document loads: \(feeds), failures: \(failures)")
+          if failures > 0 || feeds < 8 { exit(1) }
           SWIFT
+          for attempt in {1..30}; do
+            if curl -fsS --max-time 8 "https://input.relcfp.com/feed.xml" -o "$RUNNER_TEMP/feed.xml" -D "$RUNNER_TEMP/feed-headers" && grep -iq 'content-type: application/xml' "$RUNNER_TEMP/feed-headers"; then break; fi
+            sleep 4
+          done
+          grep -iE '^content-(type|disposition):|^cf-ray:' "$RUNNER_TEMP/feed-headers"
           xcrun swift "$RUNNER_TEMP/relcfp.swift"
