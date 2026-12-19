@@ -66,6 +66,9 @@ jobs:
           URL: ${{ env.SITE_URL }}
           JEKYLL_ENV: production
         run: npm run build
+      - name: Bundle page assets for WebKit on Xmit
+        if: vars.XMIT_UNBUNDLED != 'true'
+        run: node .github/bundle-xmit.mjs
       - name: Prepare and verify upload
         run: |
           if [[ -n "$XMIT_TEAM" ]]; then
@@ -78,24 +81,6 @@ jobs:
           test -s _site/404.html
           cp .github/xmit.toml _site/xmit.toml
           python3 -c 'import tomllib; tomllib.load(open("_site/xmit.toml", "rb"))'
-      - name: Temporary, unlinked WebKit response-size checks
-        run: |
-          node --input-type=module <<'JS'
-          import {mkdirSync,writeFileSync,appendFileSync} from 'node:fs';
-          import {brotliCompressSync,constants} from 'node:zlib';
-          import {createHash} from 'node:crypto';
-          const folder='_site/webkit-check-1218';
-          mkdirSync(folder,{recursive:true});
-          const data=Array.from({length:500},(_,i)=>createHash('sha256').update('public-test-'+i).digest('base64')).join('');
-          for (const [name,bytes,filler] of [['tiny',0,0],['long',0,49152],['small',3700,0],['mid',8300,0],['large',11400,0],['larger',14100,0],['both',16100,49152],['nocache',3700,0],['cache',3700,0],['novary',3700,0]]) {
-            const html='<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>RELCFP WebKit test</title></head><body><main>RELCFP test page</main><!--'+data.slice(0,bytes)+' '.repeat(filler)+'--></body></html>';
-            writeFileSync(folder+'/'+name+'.html',html);
-            console.log(name,html.length,brotliCompressSync(html,{params:{[constants.BROTLI_PARAM_QUALITY]:6}}).length);
-          }
-          for (const [page,header,value] of [['nocache','Cache-Control','no-store'],['cache','Cache-Control','public, max-age=120'],['novary','Vary','*']]) {
-            appendFileSync('_site/xmit.toml','\n[[headers]]\non = "^/webkit-check-1218/'+page+'[.]html$"\nname = "'+header+'"\nvalue = "'+value+'"\n');
-          }
-          JS
       - name: Deploy verified output
         env:
           XMIT_KEY: ${{ secrets.XMIT_KEY }}
