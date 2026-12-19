@@ -5,20 +5,69 @@
         "link": [
             {
                 "@href": "https://input.relcfp.com/feed.xml",
-                "@rel": "self"
+                "@rel": "self",
+                "@type": "application/atom+xml"
             },
             {
                 "@href": "https://input.relcfp.com/",
                 "@rel": "alternate"
             }
         ],
-        "updated": "2026-12-17T18:20:02.000Z",
+        "updated": "2026-12-18T00:00:00.000Z",
         "author": {
             "name": "Multiple Authors",
             "uri": "https://input.relcfp.com/"
         },
         "id": "https://input.relcfp.com/",
         "entry": [
+            {
+                "title": "#CFP: Canadian Society for the Study of Religion 2027 Annual Meeting \u2014 CSSR: The Next 60 Years",
+                "link": {
+                    "@href": "https://relcfp.com/cfp/2026/12/18/cfp-cssr-annual-meeting-2027/"
+                },
+                "author": {
+                    "name": "RELCFP",
+                    "uri": "https://relcfp.com"
+                },
+                "updated": "2026-12-18T00:00:00.000Z",
+                "id": "https://relcfp.com/cfp/2026/12/18/cfp-cssr-annual-meeting-2027/",
+                "content": {
+                    "@type": "html",
+                    "#text": "The Canadian Society for the Study of Religion invites papers, panels, and roundtables for its June\u2026"
+                }
+            },
+            {
+                "title": "#CFP: Public Philosophy: In Theory and Practice \u2014 University of Cincinnati",
+                "link": {
+                    "@href": "https://relcfp.com/cfp/2026/12/18/cfp-public-philosophy-in-theory-and-practice-2027/"
+                },
+                "author": {
+                    "name": "RELCFP",
+                    "uri": "https://relcfp.com"
+                },
+                "updated": "2026-12-18T00:00:00.000Z",
+                "id": "https://relcfp.com/cfp/2026/12/18/cfp-public-philosophy-in-theory-and-practice-2027/",
+                "content": {
+                    "@type": "html",
+                    "#text": "The University of Cincinnati invites anonymous abstracts of up to 500 words for 15-minute lightning\u2026"
+                }
+            },
+            {
+                "title": "#CFP: WGSJ National Conference 2027 \u2014 From Ripples to Waves: Feminist Collectivity, Care, and Coalition",
+                "link": {
+                    "@href": "https://relcfp.com/cfp/2026/12/18/cfp-wgsj-national-conference-2027/"
+                },
+                "author": {
+                    "name": "RELCFP",
+                    "uri": "https://relcfp.com"
+                },
+                "updated": "2026-12-18T00:00:00.000Z",
+                "id": "https://relcfp.com/cfp/2026/12/18/cfp-wgsj-national-conference-2027/",
+                "content": {
+                    "@type": "html",
+                    "#text": "WGSJ invites proposals for papers, panels, creative performances, and research creation projects at\u2026"
+                }
+            },
             {
                 "title": "The Exhibition as Text: Art, Space and Intermediality",
                 "link": {
@@ -32,7 +81,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111278",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Polys\u00e8mes 37contact\u2026"
+                    "#text": "full name / name of organization:\u00a0Polys\u00e8mes 37contact\u2026"
                 }
             },
             {
@@ -48,7 +97,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111278",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Polys\u00e8mes 37contact\u2026"
+                    "#text": "full name / name of organization:\u00a0Polys\u00e8mes 37contact\u2026"
                 }
             },
             {
@@ -64,7 +113,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111276",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Christine Berberich / University of Portsmouth, UKcontact\u2026"
+                    "#text": "full name / name of organization:\u00a0Christine Berberich / University of Portsmouth, UKcontact\u2026"
                 }
             },
             {
@@ -80,7 +129,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111275",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Hispaniacontact email: fraserb@arizona.educategories (up to\u2026"
+                    "#text": "full name / name of organization:\u00a0Hispaniacontact email:\u00a0fraserb@arizona.educategories (up to\u2026"
                 }
             },
             {
@@ -96,7 +145,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111275",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Hispaniacontact email: fraserb@arizona.educategories (up to\u2026"
+                    "#text": "full name / name of organization:\u00a0Hispaniacontact email:\u00a0fraserb@arizona.educategories (up to\u2026"
                 }
             },
             {
@@ -112,7 +161,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111275",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Hispaniacontact email: fraserb@arizona.educategories (up to\u2026"
+                    "#text": "full name / name of organization:\u00a0Hispaniacontact email:\u00a0fraserb@arizona.educategories (up to\u2026"
                 }
             },
             {
@@ -128,7 +177,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111252",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Miranda Journalcontact\u2026"
+                    "#text": "full name / name of organization:\u00a0Miranda Journalcontact\u2026"
                 }
             },
             {
@@ -144,7 +193,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111249",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: University of Surrey/University of Victoriacontact\u2026"
+                    "#text": "full name / name of organization:\u00a0University of Surrey/University of Victoriacontact\u2026"
                 }
             },
             {
@@ -160,7 +209,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111248",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Global Asias Initiative at Penn Statecontact\u2026"
+                    "#text": "full name / name of organization:\u00a0Global Asias Initiative at Penn Statecontact\u2026"
                 }
             },
             {
@@ -176,7 +225,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111243",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: The Washington Irving Societycontact\u2026"
+                    "#text": "full name / name of organization:\u00a0The Washington Irving Societycontact\u2026"
                 }
             },
             {
@@ -192,7 +241,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111218",
                 "content": {
                     "@type": "html",
-                    "#text": "updated: Wednesday, December 16, 2026 - 8:45pmfull name / name of organization: Anna\u2026"
+                    "#text": "updated:\u00a0Wednesday, December 16, 2026 - 8:45pmfull name / name of organization:\u00a0Anna\u2026"
                 }
             },
             {
@@ -208,7 +257,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111241",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Pedagogy English &amp; Arts Knowledge Synthesis Conference / Northern\u2026"
+                    "#text": "full name / name of organization:\u00a0Pedagogy English &amp; Arts Knowledge Synthesis Conference / Northern\u2026"
                 }
             },
             {
@@ -224,7 +273,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111240",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: European Humanity University, Ukrainian Association for Game\u2026"
+                    "#text": "full name / name of organization:\u00a0European Humanity University, Ukrainian Association for Game\u2026"
                 }
             },
             {
@@ -240,7 +289,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111240",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: European Humanity University, Ukrainian Association for Game\u2026"
+                    "#text": "full name / name of organization:\u00a0European Humanity University, Ukrainian Association for Game\u2026"
                 }
             },
             {
@@ -256,7 +305,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111236",
                 "content": {
                     "@type": "html",
-                    "#text": "updated: Wednesday, December 16, 2026 - 4:15pmfull name / name of organization: University of\u2026"
+                    "#text": "updated:\u00a0Wednesday, December 16, 2026 - 4:15pmfull name / name of organization:\u00a0University of\u2026"
                 }
             },
             {
@@ -272,7 +321,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111230",
                 "content": {
                     "@type": "html",
-                    "#text": "updated: Wednesday, December 16, 2026 - 4:15pmfull name / name of organization: Accademia di Belle\u2026"
+                    "#text": "updated:\u00a0Wednesday, December 16, 2026 - 4:15pmfull name / name of organization:\u00a0Accademia di Belle\u2026"
                 }
             },
             {
@@ -288,7 +337,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111233",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Research Society for American Periodicalscontact\u2026"
+                    "#text": "full name / name of organization:\u00a0Research Society for American Periodicalscontact\u2026"
                 }
             },
             {
@@ -304,7 +353,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111214",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: FRAME, Journal of Literary Studiescontact\u2026"
+                    "#text": "full name / name of organization:\u00a0FRAME, Journal of Literary Studiescontact\u2026"
                 }
             },
             {
@@ -320,7 +369,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111214",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: FRAME, Journal of Literary Studiescontact\u2026"
+                    "#text": "full name / name of organization:\u00a0FRAME, Journal of Literary Studiescontact\u2026"
                 }
             },
             {
@@ -336,7 +385,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111208",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Literary Analysis: Text and Context (LATAC)contact\u2026"
+                    "#text": "full name / name of organization:\u00a0Literary Analysis: Text and Context (LATAC)contact\u2026"
                 }
             },
             {
@@ -352,7 +401,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111208",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Literary Analysis: Text and Context (LATAC)contact\u2026"
+                    "#text": "full name / name of organization:\u00a0Literary Analysis: Text and Context (LATAC)contact\u2026"
                 }
             },
             {
@@ -368,7 +417,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111206",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Pedagogy English &amp; Arts Knowledge Synthesis Conference / Northern\u2026"
+                    "#text": "full name / name of organization:\u00a0Pedagogy English &amp; Arts Knowledge Synthesis Conference / Northern\u2026"
                 }
             },
             {
@@ -384,7 +433,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111205",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: M/C journal- https://journal.media-culture.org.aucontact\u2026"
+                    "#text": "full name / name of organization:\u00a0M/C journal- https://journal.media-culture.org.aucontact\u2026"
                 }
             },
             {
@@ -432,7 +481,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111166",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: California State University, Los Angeles - Department of\u2026"
+                    "#text": "full name / name of organization:\u00a0California State University, Los Angeles - Department of\u2026"
                 }
             },
             {
@@ -448,7 +497,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111144",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: CounterText: A Journal for the Study of the Post-Literarycontact\u2026"
+                    "#text": "full name / name of organization:\u00a0CounterText: A Journal for the Study of the Post-Literarycontact\u2026"
                 }
             },
             {
@@ -464,7 +513,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111125",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Department of Black Studies at San Diego City College contact\u2026"
+                    "#text": "full name / name of organization:\u00a0Department of Black Studies at San Diego City College contact\u2026"
                 }
             },
             {
@@ -480,7 +529,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111124",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Princeton University contact\u2026"
+                    "#text": "full name / name of organization:\u00a0Princeton University contact\u2026"
                 }
             },
             {
@@ -496,7 +545,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111124",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Princeton University contact\u2026"
+                    "#text": "full name / name of organization:\u00a0Princeton University contact\u2026"
                 }
             },
             {
@@ -512,7 +561,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111104",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Colorado Christian Universitycontact\u2026"
+                    "#text": "full name / name of organization:\u00a0Colorado Christian Universitycontact\u2026"
                 }
             },
             {
@@ -528,7 +577,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111098",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Comparative Drama Conferencecontact\u2026"
+                    "#text": "full name / name of organization:\u00a0Comparative Drama Conferencecontact\u2026"
                 }
             },
             {
@@ -592,7 +641,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/111043",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Syracuse University Religion Graduate Organizationcontact\u2026"
+                    "#text": "full name / name of organization:\u00a0Syracuse University Religion Graduate Organizationcontact\u2026"
                 }
             },
             {
@@ -640,7 +689,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/110936",
                 "content": {
                     "@type": "html",
-                    "#text": "updated: Friday, December 4, 2026 - 3:00pmfull name / name of organization: Jonathan Bayliss\u2026"
+                    "#text": "updated:\u00a0Friday, December 4, 2026 - 3:00pmfull name / name of organization:\u00a0Jonathan Bayliss\u2026"
                 }
             },
             {
@@ -656,7 +705,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/110904",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Seth Spencercontact email: sspencer6@csustan.educategories (up to\u2026"
+                    "#text": "full name / name of organization:\u00a0Seth Spencercontact email:\u00a0sspencer6@csustan.educategories (up to\u2026"
                 }
             },
             {
@@ -672,7 +721,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/110822",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: American Literature Association Conference (ALA); May 26-29,\u2026"
+                    "#text": "full name / name of organization:\u00a0American Literature Association Conference (ALA); May 26-29,\u2026"
                 }
             },
             {
@@ -688,7 +737,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/110689",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: London Arts-Based Research Centrecontact\u2026"
+                    "#text": "full name / name of organization:\u00a0London Arts-Based Research Centrecontact\u2026"
                 }
             },
             {
@@ -720,7 +769,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/110617",
                 "content": {
                     "@type": "html",
-                    "#text": "updated: Tuesday, November 24, 2026 - 4:45pmfull name / name of organization: Lahore University of\u2026"
+                    "#text": "updated:\u00a0Tuesday, November 24, 2026 - 4:45pmfull name / name of organization:\u00a0Lahore University of\u2026"
                 }
             },
             {
@@ -736,7 +785,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/110550",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Sociedad para la Teolog\u00eda Pentecostal Caribe\u00f1a (STPC)contact\u2026"
+                    "#text": "full name / name of organization:\u00a0Sociedad para la Teolog\u00eda Pentecostal Caribe\u00f1a (STPC)contact\u2026"
                 }
             },
             {
@@ -752,7 +801,7 @@
                 "id": "https://call-for-papers.sas.upenn.edu/node/110549",
                 "content": {
                     "@type": "html",
-                    "#text": "full name / name of organization: Society for Caribbean Pentecostal Theologycontact\u2026"
+                    "#text": "full name / name of organization:\u00a0Society for Caribbean Pentecostal Theologycontact\u2026"
                 }
             },
             {
@@ -772,38 +821,6 @@
                 }
             },
             {
-                "title": "#CFP: Fifth World Conference on Religious Dialogue and Cooperation",
-                "link": {
-                    "@href": "https://relcfp.com/2026/11/10/cfp-fifth-world-conference-religious-dialogue-cooperation/"
-                },
-                "author": {
-                    "name": "RELCFP",
-                    "uri": "https://relcfp.com"
-                },
-                "updated": "2026-11-10T00:00:00.000Z",
-                "id": "https://relcfp.com/2026/11/10/cfp-fifth-world-conference-religious-dialogue-cooperation/",
-                "content": {
-                    "@type": "html",
-                    "#text": "The conference on Technology, Ethics, and Religion takes place June 13\u201317, 2027, in Ohrid, North\u2026"
-                }
-            },
-            {
-                "title": "#CFP: How to Think about Conversion? \u2014 EHS Post-Graduate Online Symposium",
-                "link": {
-                    "@href": "https://relcfp.com/2026/11/04/cfp-ehs-how-to-think-about-conversion/"
-                },
-                "author": {
-                    "name": "RELCFP",
-                    "uri": "https://relcfp.com"
-                },
-                "updated": "2026-11-04T00:00:00.000Z",
-                "id": "https://relcfp.com/2026/11/04/cfp-ehs-how-to-think-about-conversion/",
-                "content": {
-                    "@type": "html",
-                    "#text": "The Ecclesiastical History Society invites postgraduate proposals on the methodological challenges\u2026"
-                }
-            },
-            {
                 "title": "EHS Post-Graduate Online Symposium Call for Papers New Directions in Church History: How to Think about Conversion?",
                 "link": {
                     "@href": "https://www.churchhistory.org/ehs-post-graduate-online-symposium-call-for-papers-new-directions-in-church-history-how-to-think-about-conversion"
@@ -816,11 +833,11 @@
                 "id": "https://www.churchhistory.org/ehs-post-graduate-online-symposium-call-for-papers-new-directions-in-church-history-how-to-think-about-conversion",
                 "content": {
                     "@type": "html",
-                    "#text": "Date: 9 April 2027 Location: Online only Abstract deadline: 5\u2026"
+                    "#text": "Date: 9 April 2027          \n   \n   \nLocation: Online only          \n   \n   \nAbstract deadline: 5\u2026"
                 }
             },
             {
-                "title": "Winter Seminar The Archives of the Holy See and the Roman Catholicism: instructions for use and new research perspectives",
+                "title": "Winter Seminar The Archives of the Holy See and the Roman Catholicism:  instructions for use and new research perspectives",
                 "link": {
                     "@href": "https://www.churchhistory.org/winter-seminar-the-archives-of-the-holy-see-and-the-roman-catholicism-instructions-for-use-and-new-research-perspectives"
                 },
@@ -852,22 +869,6 @@
                 }
             },
             {
-                "title": "#CFP: Engaging Particularities XXIII \u2014 Contemplating Creatures",
-                "link": {
-                    "@href": "https://relcfp.com/2026/11/02/cfp-engaging-particularities-boston-college-2027/"
-                },
-                "author": {
-                    "name": "RELCFP",
-                    "uri": "https://relcfp.com"
-                },
-                "updated": "2026-11-02T00:00:00.000Z",
-                "id": "https://relcfp.com/2026/11/02/cfp-engaging-particularities-boston-college-2027/",
-                "content": {
-                    "@type": "html",
-                    "#text": "The Boston College Annual Graduate Student Conference in comparative theology invites abstracts on\u2026"
-                }
-            },
-            {
                 "title": "Lake Institute Doctoral Dissertation Fellowship",
                 "link": {
                     "@href": "https://www.churchhistory.org/lake-institute-doctoral-dissertation-fellowship"
@@ -880,7 +881,7 @@
                 "id": "https://www.churchhistory.org/lake-institute-doctoral-dissertation-fellowship",
                 "content": {
                     "@type": "html",
-                    "#text": "2027-2028 Lake Doctoral Dissertation Fellowship Lake\u2026"
+                    "#text": "2027-2028 Lake Doctoral Dissertation Fellowship          \n     \n       \n       \n     \n   \n   \nLake\u2026"
                 }
             },
             {
@@ -896,7 +897,7 @@
                 "id": "https://www.churchhistory.org/sangalli-institute-award",
                 "content": {
                     "@type": "html",
-                    "#text": "SANGALLI INSTITUTE AWARD FOR THE RELIGIOUS HISTORY 2026 \u2026"
+                    "#text": "SANGALLI INSTITUTE AWARD          \n   \n   \nFOR THE RELIGIOUS HISTORY          \n   \n   \n2026         \u2026"
                 }
             },
             {
@@ -928,7 +929,7 @@
                 "id": "https://www.churchhistory.org/tidel-summit-scholarly-symposium-2026",
                 "content": {
                     "@type": "html",
-                    "#text": "We invite your faculty, students, scholars, and institutional leaders to the 2nd\u2026"
+                    "#text": "We invite your faculty, students, scholars, and institutional leaders to the           \n     \n2nd\u2026"
                 }
             },
             {
@@ -996,7 +997,7 @@
                 }
             },
             {
-                "title": "Religion and Culture in the Americas Seminar",
+                "title": "Religion and Culture  in the Americas Seminar",
                 "link": {
                     "@href": "https://www.churchhistory.org/religion-and-culture-in-the-americas-seminar"
                 },
@@ -1008,7 +1009,7 @@
                 "id": "https://www.churchhistory.org/religion-and-culture-in-the-americas-seminar",
                 "content": {
                     "@type": "html",
-                    "#text": "2026-2027 Call for Proposals Submission Deadline: June 5, 2026 \u2026"
+                    "#text": "2026-2027 Call for Proposals          \n   \n   \nSubmission Deadline: June 5, 2026          \n   \n  \u2026"
                 }
             },
             {
@@ -1072,7 +1073,7 @@
                 "id": "https://www.churchhistory.org/call-for-interest-the-catholic-church-and-the-environment",
                 "content": {
                     "@type": "html",
-                    "#text": "Call for interest: The Catholic Church and the Environment \u2013 CATCH, Funded by the\u2026"
+                    "#text": "Call for interest:          \n   \n   \nThe Catholic Church and the Environment \u2013 CATCH, Funded by the\u2026"
                 }
             },
             {
@@ -1088,7 +1089,7 @@
                 "id": "https://www.churchhistory.org/assistant-or-associate-professor-of-history",
                 "content": {
                     "@type": "html",
-                    "#text": "Position: Asbury University seeks an Assistant or Associate Professor of History to begin\u2026"
+                    "#text": "Position:\u00a0          \nAsbury University seeks an Assistant or Associate Professor of History to begin\u2026"
                 }
             },
             {
@@ -1104,7 +1105,7 @@
                 "id": "https://www.churchhistory.org/summer-seminar-franciscans-and-jesuits-from-italy-to-the-world",
                 "content": {
                     "@type": "html",
-                    "#text": "Summer Seminar Franciscans and Jesuits from Italy to the world. \u2026"
+                    "#text": "Summer Seminar          \n   \n   \nFranciscans and Jesuits from Italy to the world.          \n   \n  \u2026"
                 }
             },
             {
@@ -1408,7 +1409,7 @@
                 "id": "https://www.socialifeoflaw.com/post/call-for-papers-authoritarianism-law-and-the-remaking-of-society",
                 "content": {
                     "@type": "html",
-                    "#text": "Call For Papers June 2025 (Organised by the \u2018Social life of Law in Authoritarian Contexts\u2019 project\u2026"
+                    "#text": "Call For Papers June 2025   (Organised by the \u2018Social life of Law in Authoritarian Contexts\u2019 project\u2026"
                 }
             }
         ]
