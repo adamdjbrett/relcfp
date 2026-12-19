@@ -69,6 +69,8 @@ jobs:
               session.invalidateAndCancel()
           }
           
+          network(false)
+          network(true)
           final class Reader: NSObject, WKNavigationDelegate {
               var outcome = ""
               func webView(_ webView: WKWebView, decidePolicyFor resp: WKNavigationResponse, decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
@@ -116,6 +118,8 @@ jobs:
               }
               waitUntil(2){done}
           }
+          inspect(main+"/")
+          inspect("",anchor:main+"/about/")
           inspect(main+"/about/")
           inspect(main+"/")
           inspect("",anchor:main+"/about/")
@@ -128,6 +132,9 @@ jobs:
           inspect(alt+post)
           inspect(main+"/cfp/2026/12/18/cfp-public-philosophy-in-theory-and-practice-2027/")
           inspect(main+"/pagefind/pagefind-ui.js")
+          inspect(main+"/2026/11/04/cfp-ehs-how-to-think-about-conversion/")
+          inspect(main+"/pagefind/pagefind-ui.css")
+          inspect(main+"/robots.txt")
           inspect(main+"/about/index.html")
           inspect(main+"/about")
           for mode in ["identity","gzip","br","default"] {
