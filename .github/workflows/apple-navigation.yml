@@ -1,0 +1,119 @@
+name: One-off Apple navigation check
+on:
+  push:
+    branches: [diagnostics/apple-navigation-20261218]
+    paths: [.github/workflows/apple-navigation.yml]
+permissions: {}
+jobs:
+  check:
+    runs-on: macos-latest
+    timeout-minutes: 8
+    steps:
+      - name: Check HTTPS delivery from macOS
+        shell: bash
+        run: |
+          sw_vers
+          curl --version
+          for h in relcfp.com input.relcfp.com alt.relcfp.com; do
+            echo "$h"
+            dig +short "$h" A
+            dig +short "$h" AAAA
+            for proto in --http2 --http3-only; do
+              if [[ $proto == --http3-only ]] && ! curl --version | grep -q 'Features:.*HTTP3'; then continue; fi
+              curl -sS "$proto" --max-time 10 --compressed -o /dev/null -w "GET $h %{http_version} %{remote_ip} %{response_code} %{size_download} bytes\\n" "https://$h/" || echo "curl exit $?"
+            done
+          done
+          for h in relcfp.com input.relcfp.com; do
+            for addr in $(dig +short "$h" A | grep -E '^[0-9]+(\.[0-9]+){3}$' | head -3); do
+              curl -sS --http2 --max-time 8 --compressed --resolve "$h:443:$addr" -w " $h %{http_version} %{remote_ip} %{response_code}\\n" "https://$h/xmit-release.txt" || echo "curl exit $?"
+            done
+          done
+      - name: Record URLSession protocol, status, byte count and WebKit navigation
+        shell: bash
+        run: |
+          cat > "$RUNNER_TEMP/relcfp.swift" <<'SWIFT'
+          import Foundation
+          import WebKit
+          import AppKit
+          
+          let main = "https://relcfp.com"
+          let input = "https://input.relcfp.com"
+          let alt = "https://alt.relcfp.com"
+          let post = "/cfp/2026/12/18/cfp-wgsj-national-conference-2027/"
+          let urls = [main+"/", main+"/about/", main+post, main+"/pagefind/pagefind-ui.js", input+"/", input+"/xmit-release.txt", alt+"/",alt+post]
+          final class Metrics: NSObject, URLSessionTaskDelegate, @unchecked Sendable {
+              func urlSession(_ session: URLSession, task: URLSessionTask, didFinishCollecting metrics: URLSessionTaskMetrics) {
+                  for m in metrics.transactionMetrics {
+                      print("    negotiated \(m.networkProtocolName ?? "-") remote \(m.remoteAddress ?? "-") reused \(m.isReusedConnection) received \(m.countOfResponseBodyBytesReceived)")
+                  }
+              }
+          }
+          func network(_ assume3:Bool) {
+              print("URLSession, assumesHTTP3Capable = \(assume3)")
+              let config = URLSessionConfiguration.ephemeral
+              config.timeoutIntervalForResource = 12
+              config.timeoutIntervalForRequest = 8
+              let session = URLSession(configuration:config,delegate:Metrics(),delegateQueue:nil)
+              for addr in urls {
+                  let done = DispatchSemaphore(value:0)
+                  var r = URLRequest(url:URL(string:addr)!,cachePolicy:.reloadIgnoringLocalCacheData)
+                  r.assumesHTTP3Capable = assume3
+                  print(addr)
+                  session.dataTask(with:r) { data, resp, err in
+                      let e = err as NSError?
+                      print("    status \((resp as? HTTPURLResponse)?.statusCode ?? 0) bytes \(data?.count ?? 0) error \(e?.domain ?? "-") \(e?.code ?? 0) \(e?.localizedDescription ?? "")")
+                      done.signal()
+                  }.resume()
+                  _ = done.wait(timeout:.now()+14)
+              }
+              session.invalidateAndCancel()
+          }
+          network(false)
+          network(true)
+          final class Reader: NSObject, WKNavigationDelegate {
+              var outcome = ""
+              func webView(_ webView:WKWebView, didFinish navigation:WKNavigation!) {outcome = "loaded"}
+              func webView(_ webView:WKWebView, didFailProvisionalNavigation navigation:WKNavigation!, withError error:Error) {outcome = "provisional \(error as NSError)"}
+              func webView(_ webView:WKWebView, didFail navigation:WKNavigation!, withError error:Error) {outcome = "failed \(error as NSError)"}
+              func webViewWebContentProcessDidTerminate(_ webView: WKWebView) {outcome = "content process terminated"}
+          }
+          func waitUntil(_ limit: Double, _ check: ()->Bool) {
+              let end = Date().addingTimeInterval(limit)
+              while !check() && Date() < end { RunLoop.current.run(until: Date().addingTimeInterval(0.05)) }
+          }
+          let app = NSApplication.shared
+          app.setActivationPolicy(.accessory)
+          let observer = Reader()
+          let config = WKWebViewConfiguration()
+          config.websiteDataStore = .nonPersistent()
+          let web = WKWebView(frame:NSRect(x:0,y:0,width:393,height:852),configuration:config)
+          web.navigationDelegate = observer
+          func inspect(_ url:String, anchor:String? = nil) {
+              observer.outcome = ""
+              if let suffix = anchor {
+                  print("WK link to \(suffix)")
+                  web.evaluateJavaScript("Array.from(document.links).find(a=>a.href === '\(suffix)').click()") { _,e in if let e=e { observer.outcome = e.localizedDescription } }
+              } else {
+                  print("WK direct \(url)")
+                  web.load(URLRequest(url:URL(string:url)!))
+              }
+              waitUntil(14) { !observer.outcome.isEmpty }
+              if observer.outcome.isEmpty {web.stopLoading(); observer.outcome="timeout"}
+              var done = false
+              web.evaluateJavaScript("[location.href,document.title,document.body?.innerText.length,performance.getEntriesByType('navigation')[0]?.nextHopProtocol,document.querySelector('main')?.innerText.length || 0].join(' | ')") { val,err in
+                  print("    \(observer.outcome) \(String(describing:val ?? "no DOM")) \(err?.localizedDescription ?? "")")
+                  done=true
+              }
+              waitUntil(2){done}
+          }
+          inspect(main+"/")
+          inspect("",anchor:main+"/about/")
+          inspect(main+"/")
+          inspect("",anchor:main+post)
+          inspect(input+"/")
+          inspect("",anchor:main+post)
+          inspect(alt+"/")
+          inspect("",anchor:alt+post)
+          inspect(main+post)
+          SWIFT
+          xcrun swift "$RUNNER_TEMP/relcfp.swift"
