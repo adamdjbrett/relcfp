@@ -113,7 +113,7 @@ jobs:
               if observer.outcome.isEmpty {web.stopLoading(); observer.outcome="timeout"}
               waitUntil(0.4) { false }
               var done = false
-              web.evaluateJavaScript("[location.href,document.title,document.body?.innerText.length,performance.getEntriesByType('navigation')[0]?.nextHopProtocol,document.querySelector('main')?.innerText.length || 0,document.contentType,document.readyState,performance.getEntriesByType('navigation')[0]?.encodedBodySize,document.querySelectorAll('#search input[type=search]').length,document.styleSheets.length].join(' | ')") { val,err in
+              web.evaluateJavaScript("[location.href,document.title,document.body?.innerText.length,performance.getEntriesByType('navigation')[0]?.nextHopProtocol,document.querySelector('main')?.innerText.length || 0,document.contentType,document.readyState,performance.getEntriesByType('navigation')[0]?.encodedBodySize,document.querySelectorAll('#search input').length,document.styleSheets.length].join(' | ')") { val,err in
                   print("    \(observer.outcome) \(String(describing:val ?? "no DOM")) \(err?.localizedDescription ?? "")")
                   let report = val as? String ?? ""
                   if report.contains(" | h3 | ") {h3Count += 1}
@@ -154,8 +154,16 @@ jobs:
           inspect(input+"/about/")
           inspect(input+"/")
           inspect(main+"/")
-          print("search field",readJS("(()=>{const el=document.querySelector('#search input[type=search]');el.focus();el.value='WGSJ';el.dispatchEvent(new Event('input',{bubbles:true}));return getComputedStyle(el).height})()"))
-          waitUntil(7) {false}
+          for n in 1...3 {
+              print("Repeat navigation", n)
+              inspect(main+"/about/")
+              inspect(main+post)
+              inspect(input+"/")
+              inspect(input+"/about/")
+          }
+          inspect(main+"/")
+          print("search field",readJS("(()=>{const el=document.querySelector('#search input');el.focus();el.value='WGSJ';el.dispatchEvent(new Event('input',{bubbles:true}));return getComputedStyle(el).height})()"))
+          waitUntil(8) {false}
           print("search result",readJS("document.querySelector('#search').innerText.slice(0,400)"))
           print("search network",readJS("JSON.stringify(performance.getEntriesByType('resource').filter(x=>x.name.includes('/pagefind/')).slice(-12).map(x=>[x.name,x.nextHopProtocol,x.decodedBodySize]))"))
           print("document failures \(failed), h3 documents \(h3Count)")
