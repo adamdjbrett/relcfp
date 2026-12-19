@@ -148,8 +148,9 @@ jobs:
           if failures > 0 || feeds < 8 { exit(1) }
           SWIFT
           for attempt in {1..30}; do
-            if curl -fsS --max-time 8 "https://input.relcfp.com/feed.xml" -o "$RUNNER_TEMP/feed.xml" -D "$RUNNER_TEMP/feed-headers" && grep -iq 'content-type: application/xml' "$RUNNER_TEMP/feed-headers"; then break; fi
+            if curl -fsS --max-time 8 "https://input.relcfp.com/feed.xml" -o "$RUNNER_TEMP/feed.xml" -D "$RUNNER_TEMP/feed-headers" && grep -q 'Xmit WebKit transport padding' "$RUNNER_TEMP/feed.xml"; then break; fi
             sleep 4
           done
           grep -iE '^content-(type|disposition):|^cf-ray:' "$RUNNER_TEMP/feed-headers"
+          grep -q 'Xmit WebKit transport padding' "$RUNNER_TEMP/feed.xml" || exit 1
           xcrun swift "$RUNNER_TEMP/relcfp.swift"
