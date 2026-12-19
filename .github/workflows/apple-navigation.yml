@@ -147,10 +147,11 @@ jobs:
           print("Valid XML document loads: \(feeds), failures: \(failures)")
           if failures > 0 || feeds < 8 { exit(1) }
           SWIFT
-          for attempt in {1..30}; do
-            if curl -fsS --max-time 8 "https://input.relcfp.com/feed.xml" -o "$RUNNER_TEMP/feed.xml" -D "$RUNNER_TEMP/feed-headers" && grep -q 'Xmit WebKit transport padding' "$RUNNER_TEMP/feed.xml"; then break; fi
-            sleep 4
+          for i in {1..28}; do
+            if curl --compressed -fsS --max-time 8 -D "$RUNNER_TEMP/feed.headers" https://input.relcfp.com/feed.xml -o "$RUNNER_TEMP/feed.xml" && grep -q '</feed>' "$RUNNER_TEMP/feed.xml" && ! grep -qE 'transport padding|xml-stylesheet' "$RUNNER_TEMP/feed.xml"; then break; fi
+            sleep 5
           done
-          grep -iE '^content-(type|disposition):|^cf-ray:' "$RUNNER_TEMP/feed-headers"
-          grep -q 'Xmit WebKit transport padding' "$RUNNER_TEMP/feed.xml" || exit 1
+          grep -Ei '^cf-ray|^cf-cache-status|^content-type|^content-encoding|^content-disposition|^server:' "$RUNNER_TEMP/feed.headers" || :
+          wc -c "$RUNNER_TEMP/feed.xml"
+          if grep -qE 'transport padding|xml-stylesheet' "$RUNNER_TEMP/feed.xml"; then echo "Old feed still cached"; exit 1; fi
           xcrun swift "$RUNNER_TEMP/relcfp.swift"
