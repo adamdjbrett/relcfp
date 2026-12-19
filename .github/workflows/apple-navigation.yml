@@ -68,10 +68,17 @@ jobs:
               }
               session.invalidateAndCancel()
           }
-          network(false)
-          network(true)
+          
           final class Reader: NSObject, WKNavigationDelegate {
               var outcome = ""
+              func webView(_ webView: WKWebView, decidePolicyFor resp: WKNavigationResponse, decisionHandler: @escaping (WKNavigationResponsePolicy) -> Void) {
+                  if let r = resp.response as? HTTPURLResponse {
+                      let fields = ["Content-Type","Content-Length","Content-Encoding","Vary","ETag","Alt-Svc","Cache-Control"].map {r.value(forHTTPHeaderField:$0) ?? "-"}.joined(separator:" ")
+                      print("    RESP \(r.statusCode) expected \(r.expectedContentLength) \(fields)")
+                  } else {print("    NO HTTP RESPONSE \(resp.response)")}
+                  decisionHandler(.allow)
+              }
+              func webView(_ webView:WKWebView, didCommit navigation:WKNavigation!) { print("    didCommit \(webView.url?.absoluteString ?? "nil")") }
               func webView(_ webView:WKWebView, didFinish navigation:WKNavigation!) {outcome = "loaded"}
               func webView(_ webView:WKWebView, didFailProvisionalNavigation navigation:WKNavigation!, withError error:Error) {outcome = "provisional \(error as NSError)"}
               func webView(_ webView:WKWebView, didFail navigation:WKNavigation!, withError error:Error) {outcome = "failed \(error as NSError)"}
@@ -88,32 +95,48 @@ jobs:
           config.websiteDataStore = .nonPersistent()
           let web = WKWebView(frame:NSRect(x:0,y:0,width:393,height:852),configuration:config)
           web.navigationDelegate = observer
-          func inspect(_ url:String, anchor:String? = nil) {
+          func inspect(_ url:String, anchor:String? = nil, mode:String="default") {
               observer.outcome = ""
               if let suffix = anchor {
                   print("WK link to \(suffix)")
                   web.evaluateJavaScript("Array.from(document.links).find(a=>a.href === '\(suffix)').click()") { _,e in if let e=e { observer.outcome = e.localizedDescription } }
               } else {
                   print("WK direct \(url)")
-                  web.load(URLRequest(url:URL(string:url)!))
+                  var request = URLRequest(url:URL(string:url)!,cachePolicy:.reloadIgnoringLocalCacheData)
+                  if mode != "default" {request.setValue(mode,forHTTPHeaderField:"Accept-Encoding")}
+                  web.load(request)
               }
               waitUntil(14) { !observer.outcome.isEmpty }
               if observer.outcome.isEmpty {web.stopLoading(); observer.outcome="timeout"}
+              waitUntil(0.4) { false }
               var done = false
-              web.evaluateJavaScript("[location.href,document.title,document.body?.innerText.length,performance.getEntriesByType('navigation')[0]?.nextHopProtocol,document.querySelector('main')?.innerText.length || 0].join(' | ')") { val,err in
+              web.evaluateJavaScript("[location.href,document.title,document.body?.innerText.length,performance.getEntriesByType('navigation')[0]?.nextHopProtocol,document.querySelector('main')?.innerText.length || 0,document.contentType,document.readyState,performance.getEntriesByType('navigation')[0]?.encodedBodySize,document.documentElement.outerHTML.slice(0,86).replaceAll(String.fromCharCode(10),' ')].join(' | ')") { val,err in
                   print("    \(observer.outcome) \(String(describing:val ?? "no DOM")) \(err?.localizedDescription ?? "")")
                   done=true
               }
               waitUntil(2){done}
           }
+          inspect(main+"/about/")
           inspect(main+"/")
           inspect("",anchor:main+"/about/")
+          inspect(main+post)
+          inspect(main+"/posts/")
+          inspect(main+"/xmit-release.txt")
+          inspect(input+"/")
+          inspect(input+"/about/")
+          inspect(input+"/xmit-release.txt")
+          inspect(alt+post)
+          inspect(main+"/cfp/2026/12/18/cfp-public-philosophy-in-theory-and-practice-2027/")
+          inspect(main+"/pagefind/pagefind-ui.js")
+          inspect(main+"/about/index.html")
+          inspect(main+"/about")
+          for mode in ["identity","gzip","br","default"] {
+              print("request encoding "+mode)
+              inspect(main+"/about/?encoding="+mode,mode:mode)
+              inspect(input+"/?encoding="+mode,mode:mode)
+          }
           inspect(main+"/")
           inspect("",anchor:main+post)
           inspect(input+"/")
-          inspect("",anchor:main+post)
-          inspect(alt+"/")
-          inspect("",anchor:alt+post)
-          inspect(main+post)
           SWIFT
           xcrun swift "$RUNNER_TEMP/relcfp.swift"
