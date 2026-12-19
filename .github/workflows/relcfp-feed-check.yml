@@ -30,6 +30,6 @@ jobs:
               root = ET.parse(name)
               entries=root.findall("{http://www.w3.org/2005/Atom}entry")
               assert entries
-              doc=ET.tostring(root)
+              doc=ET.tostring(root.getroot())
               print(name, len(entries), 'entries; WGSJ=', b'wgsj-national' in doc, 'UC=', b'public-philosophy-in-theory' in doc)
           PY
