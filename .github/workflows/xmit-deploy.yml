@@ -59,12 +59,12 @@ jobs:
           if (url.protocol !== 'https:' || url.username || url.password) {
             throw new Error('Set RELCFP_FORM_URL to a public HTTPS multipart form endpoint');
           }
-          writeFileSync('_data/xmit.json', JSON.stringify({form_url: url.href}));
+          writeFileSync('src/_data/xmit.json', JSON.stringify({form_url: url.href}));
           JS
       - name: Build production site
         env:
           URL: ${{ env.SITE_URL }}
-          JEKYLL_ENV: production
+          ELEVENTY_ENV: production
         run: npm run build
       - name: Bundle page assets for WebKit on Xmit
         if: vars.XMIT_UNBUNDLED != 'true'
@@ -147,7 +147,7 @@ jobs:
             before=$BEFORE
           fi
           status=0
-          git diff --quiet "$before" HEAD -- _posts/ || status=$?
+          git diff --quiet "$before" HEAD -- src/_posts/ || status=$?
           case "$status" in
             0) echo 'changed=false' >> "$GITHUB_OUTPUT" ;;
             1) echo 'changed=true' >> "$GITHUB_OUTPUT" ;;

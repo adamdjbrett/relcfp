@@ -15,9 +15,9 @@ import xmltodict
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-XML_FILE = Path("pages/feed/feed.xml")
-JSON_FILE = Path("_data/feed.json")
-OLD_XML_FILE = Path("_data/old_feed.xml")
+XML_FILE = Path("src/pages/feed/feed.xml")
+JSON_FILE = Path("src/_data/feed.json")
+OLD_XML_FILE = Path("src/_data/old_feed.xml")
 RUNLOG_FILE = Path("docs/RUNLOG.md")
 FEED_FRONT_MATTER = '---\nlayout: null\npermalink: /feed.xml\nsitemap: false\n---\n'
 PRIMARY_FEED_URL = "https://input.relcfp.com/feed.xml"
@@ -470,7 +470,7 @@ def main() -> None:
         cleanup_old_feed()
         content_changed = True
         run_log.status = "success"
-        run_log.log("Updated feed.xml and _data/feed.json.")
+        run_log.log("Updated feed.xml and src/_data/feed.json.")
     except Exception as error:
         run_log.status = "failed"
         run_log.error(f"Feed update failed: {error}")

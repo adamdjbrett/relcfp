@@ -1,0 +1,23 @@
+---
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9 http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd" xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for post in site.posts reversed -%}
+<url>
+<loc>{{ post.url | absolute_url | xml_escape }}</loc>
+<lastmod>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</lastmod>
+</url>
+{% endfor -%}
+{% for url in site.pages -%}
+<url>
+<loc>{{ url | absolute_url | xml_escape }}</loc>
+</url>
+{% endfor -%}
+{% for pdf in site.pdfs -%}
+<url>
+<loc>{{ pdf.url | absolute_url | xml_escape }}</loc>
+<lastmod>{{ pdf.date | date_to_xmlschema }}</lastmod>
+</url>
+{% endfor -%}
+</urlset>

@@ -6,12 +6,14 @@ from datetime import datetime
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
 
 
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
         self.elements = []
+        self.generators = []
         self.json_ld = []
         self.in_head = False
         self.script = None
@@ -30,6 +32,9 @@ class Page(HTMLParser):
             self.entry.update(classes)
         if tag == 'head':
             self.in_head = True
+        if tag == 'meta' and dict(attrs).get('name') == 'generator':
+            assert self.in_head, 'Generator must be in the head'
+            self.generators.append(dict(attrs).get('content'))
         if tag == 'script' and dict(attrs).get('type') == 'application/ld+json':
             assert self.in_head, 'JSON-LD must be in the head'
             self.script = ''
@@ -51,7 +56,7 @@ class Page(HTMLParser):
 site = Path('_site')
 home = Page(site / 'index.html')
 assert sum(tag == 'title' for tag, _ in home.elements) == 1
-entries = json.loads(Path('_data/feed.json').read_text())['feed']['entry']
+entries = json.loads(Path('src/_data/feed.json').read_text())['feed']['entry']
 assert sum('feed-card' in a.get('class', '').split() for _, a in home.elements) == len(entries)
 assert sum(a.get('class') == 'card__item h-entry' for _, a in home.elements) == 3
 recent_images = [a for tag, a in home.elements if tag == 'img' and a.get('class') == 'post__img u-featured']
@@ -70,10 +75,22 @@ for tag, attrs in home.elements:
         url = attrs.get('src', attrs.get('href', ''))
         assert 'bootstrap' not in url and 'sarissa' not in url, url
 tag_ids = {attrs['id'] for _, attrs in Page(site / 'tag/index.html').elements if 'id' in attrs}
+generator = 'Eleventy v' + json.loads(Path('node_modules/@11ty/eleventy/package.json').read_text())['version']
 metadata_pages = 0
 metadata_posts = 0
+anchors = {}
+references = []
 for page in site.rglob('*.html'):
     html = Page(page)
+    assert html.generators == [generator], page
+    anchors[page] = {attrs[key] for _, attrs in html.elements for key in ('id', 'name') if key in attrs}
+    base = 'https://relcfp.com/' + page.relative_to(site).as_posix().removesuffix('index.html')
+    for _, attrs in html.elements:
+        for key in ('href', 'src', 'poster', 'action'):
+            if attrs.get(key):
+                target = urlsplit(urljoin(base, attrs[key]))
+                if target.hostname in ('relcfp.com', 'www.relcfp.com'):
+                    references.append((page, target))
     if any(tag == 'header' for tag, _ in html.elements):
         metadata_pages += 1
         profiles = [a for tag, a in html.elements if tag == 'a'
@@ -139,6 +156,23 @@ for page in site.rglob('*.html'):
         if attrs.get('class') == 'p-category':
             assert attrs['href'].startswith('/tag/#'), (page, attrs)
             assert attrs['href'].split('#', 1)[1] in tag_ids, (page, attrs)
+# Verify paths with their original spelling, including on case-insensitive Macs.
+files = {f for f in site.rglob('*') if f.is_file()}
+for source, target in references:
+    path = site / unquote(target.path).lstrip('/')
+    if path not in files:
+        path /= 'index.html'
+    assert path in files, (source, target.geturl())
+    if target.fragment and path in anchors:
+        assert {target.fragment, unquote(target.fragment)} & anchors[path], (source, target.geturl())
+redirects = json.loads((site / 'redirects.json').read_text())
+for path, url in redirects.items():
+    redirect = Page(site / path.strip('/') / 'index.html')
+    assert any(a.get('rel') == 'canonical' and a.get('href') == url for _, a in redirect.elements), path
+    assert any(a.get('http-equiv') == 'refresh' and a.get('content') == '0; url=' + url
+               for _, a in redirect.elements), path
+print(f'Checked {len(references)} internal references and {len(redirects)} redirects.')
+
 forms = [attrs for tag, attrs in Page(site / 'submission/index.html').elements if tag == 'form']
 assert len(forms) == 1 and forms[0].get('method') == 'POST'
 assert metadata_posts > 0
@@ -162,8 +196,8 @@ for page in [site / 'index.html', site / 'posts/index.html', site / '404.html']:
     inline_css = re.search(r'<style>(.*?)</style>', page.read_text(), re.S)[1]
     assert inline_css == (site / 'assets/main.css').read_text(), page
     assert '\n' not in inline_css, page
-assert (site / 'assets/main.css').stat().st_size < Path('_includes/main.css').stat().st_size
-assert (site / 'assets/js/posts.js').stat().st_size < Path('assets/js/posts.js').stat().st_size
+assert (site / 'assets/main.css').stat().st_size < Path('src/_includes/main.css').stat().st_size
+assert (site / 'assets/js/posts.js').stat().st_size < Path('src/assets/js/posts.js').stat().st_size
 assert json.loads((site / '.well-known/appspecific/com.chrome.devtools.json').read_text()) == {}
 
 # Parse the formats as feed readers do, including escaping, dates, and identifiers.
@@ -235,7 +269,7 @@ assert any(tag == 'a' and attrs.get('href') == '/firehose.xml' for tag, attrs in
 assert 'https://relcfp.com/firehose.xml' not in (site / 'sitemap.xml').read_text()
 for path in ['feed.xml', 'firehose.xml']:
     assert '<?xml-stylesheet' not in (site / path).read_text(), path
-contributors = json.loads(Path('_data/contributors.json').read_text())
+contributors = json.loads(Path('src/_data/contributors.json').read_text())
 humans = (site / 'humans.txt').read_text()
 for person in contributors['humans']:
     assert 'https://github.com/' + person['login'] in humans

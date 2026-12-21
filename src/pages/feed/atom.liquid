@@ -1,0 +1,41 @@
+---
+permalink: /posts/feed.atom
+---
+{% capture atom -%}
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="{{ site.lang }}">
+  <generator uri="https://www.11ty.dev/" version="{{ eleventy.version }}">Eleventy</generator>
+  <link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml" />
+  <link href="{{ '/' | absolute_url }}" rel="alternate" type="text/html" hreflang="{{ site.lang }}" />
+  <updated>{{ site.time | date_to_xmlschema }}</updated>
+  <id>{{ page.url | absolute_url }}</id>
+  <title type="html">{{ site.title | xml_escape }}</title>
+  <subtitle>{{ site.description | xml_escape }}</subtitle>
+  <author><name>{{ site.author.name | xml_escape }}</name><uri>{{ site.author.uri | xml_escape }}</uri></author>
+  {% for post in site.atom %}
+    {% assign title = post.title | strip_html | normalize_whitespace | xml_escape %}
+    {% assign url = post.url | absolute_url | xml_escape %}
+    {% assign people = post.author | metadata_authors %}
+    <entry>
+      <title type="html">{{ title }}</title>
+      <link href="{{ url }}" rel="alternate" type="text/html" title="{{ title }}" />
+      <published>{{ post.date | date_to_xmlschema }}</published>
+      <updated>{{ post.last_modified_at | default: post.date | date_to_xmlschema }}</updated>
+      <id>{{ url | remove_trailing_slash }}</id>
+      <content type="html" xml:base="{{ url }}"><![CDATA[{{ post.content | strip | cdata }}]]></content>
+      {% for person in people %}
+        <author><name>{{ person.name | xml_escape }}</name>{% if person.uri %}<uri>{{ person.uri | xml_escape }}</uri>{% endif %}</author>
+      {% endfor %}
+      {% for category in post.categories %}<category term="{{ category | xml_escape }}" />{% endfor %}
+      {% for tag in post.tags %}<category term="{{ tag | xml_escape }}" />{% endfor %}
+      <summary type="html"><![CDATA[{{ post.description | default: post.excerpt | strip_html | normalize_whitespace | cdata }}]]></summary>
+      {% if post.image %}
+        {% assign image = post.image.path | default: post.image | absolute_url | xml_escape %}
+        <media:thumbnail xmlns:media="http://search.yahoo.com/mrss/" url="{{ image }}" />
+        <media:content medium="image" url="{{ image }}" xmlns:media="http://search.yahoo.com/mrss/" />
+      {% endif %}
+    </entry>
+  {% endfor %}
+</feed>
+{%- endcapture -%}
+{{ atom | compact_atom -}}

@@ -2,12 +2,10 @@ require "rexml/document"
 require "time"
 
 # Combine the rendered feeds so imported entries and curated HTML stay intact.
-Jekyll::Hooks.register :site, :post_render do |site|
-  firehose = site.pages.find { |page| page.url == "/firehose.xml" }
-  combined = REXML::Document.new(firehose.output)
-  entries = ["/posts/feed.atom", "/feed.xml"].flat_map do |url|
-    page = site.pages.find { |candidate| candidate.url == url }
-    feed = REXML::Document.new(page.output).root
+def combine_feeds(template, feeds, author_name)
+  combined = REXML::Document.new(template)
+  entries = feeds.flat_map do |xml|
+    feed = REXML::Document.new(xml).root
     feed.get_elements("entry").each do |entry|
       authors = entry.get_elements("author")
       authors.each do |author|
@@ -18,7 +16,7 @@ Jekyll::Hooks.register :site, :post_render do |site|
         if fallback
           entry.add_element(fallback.deep_clone)
         else
-          entry.add_element("author").add_element("name").text = site.config.dig("author", "name")
+          entry.add_element("author").add_element("name").text = author_name
         end
       end
     end
@@ -30,5 +28,10 @@ Jekyll::Hooks.register :site, :post_render do |site|
   entries.sort_by { |entry| Time.iso8601(entry.elements["updated"].text) }.reverse_each do |entry|
     combined.root.add_element(entry)
   end
-  firehose.output = combined.to_s
+  combined.to_s
+end
+
+if $PROGRAM_NAME == __FILE__
+  template, curated, imported, author = ARGV
+  File.write(template, combine_feeds(File.read(template), [File.read(curated), File.read(imported)], author))
 end

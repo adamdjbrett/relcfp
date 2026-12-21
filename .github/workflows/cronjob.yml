@@ -48,7 +48,7 @@ jobs:
         run: cat docs/RUNLOG.md
       - name: Print result
         if: steps.check.outputs.content_changed == 'true'
-        run: cat _data/feed.json
+        run: cat src/_data/feed.json
       - name: Send Bluesky Post
         uses: myConsciousness/bluesky-post@v6
         # A failed post must not skip the commit/deploy steps below, or the fetched
@@ -68,7 +68,7 @@ jobs:
       - name: Commit and push changes
         if: github.event_name != 'pull_request' && github.actor != 'github-actions[bot]'
         run: |
-          git add pages/feed/feed.xml _data/feed.json docs/RUNLOG.md
+          git add src/pages/feed/feed.xml src/_data/feed.json docs/RUNLOG.md
           if git diff --cached --quiet; then
             echo "No changes to commit."
             exit 0

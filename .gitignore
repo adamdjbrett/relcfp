@@ -2,9 +2,6 @@
 .DS_Store
 vendor/
 _site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
 .bundle/
 *.gem
 .venv

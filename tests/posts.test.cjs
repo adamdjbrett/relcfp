@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const { readFileSync } = require('node:fs');
 const { runInNewContext } = require('node:vm');
 
-const source = readFileSync('assets/js/posts.js', 'utf8');
+const source = readFileSync('src/assets/js/posts.js', 'utf8');
 for (const count of [0, 3, 6, 7, 8, 9, 10, 215]) {
   test(`Load More finishes safely with ${count} posts`, () => {
     const button = {};

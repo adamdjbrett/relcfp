@@ -1,0 +1,19 @@
+title: "Religion Call for Papers @relcfp #acrel"
+email: contact@relcfp.com
+description: >-
+  Dedicated to call for papers & publications in Religious Studies/Religion, Philosophy, & Theology. Contributions Welcome.
+baseurl: ""
+url: "https://relcfp.com"
+facebook_url: https://www.facebook.com/relcfp
+twitter_url: https://twitter.com/relcfp
+bksy_url: https://bsky.app/profile/relcfp.com
+
+author:
+  name: RELCFP
+  uri: https://relcfp.com
+  type: Organization
+
+lang: en-US
+
+feed:
+  path: /posts/feed.atom
