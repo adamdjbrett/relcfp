@@ -13,13 +13,45 @@
                 "@rel": "alternate"
             }
         ],
-        "updated": "2026-12-22T12:30:00.000Z",
+        "updated": "2026-12-23T12:30:00.000Z",
         "author": {
             "name": "Multiple Authors",
             "uri": "https://input.relcfp.com/"
         },
         "id": "https://input.relcfp.com/",
         "entry": [
+            {
+                "title": "Call for Submissions: 2027 Marc Sanders Prize in Philosophy of Religion",
+                "link": {
+                    "@href": "https://relcfp.com/cfp/2026/12/23/marc-sanders-prize-philosophy-of-religion-2027/"
+                },
+                "author": {
+                    "name": "RELCFP",
+                    "uri": "https://relcfp.com"
+                },
+                "updated": "2026-12-23T12:30:00.000Z",
+                "id": "https://relcfp.com/cfp/2026/12/23/marc-sanders-prize-philosophy-of-religion-2027/",
+                "content": {
+                    "@type": "html",
+                    "#text": "The Marc Sanders Prize in Philosophy of Religion awards $5,000 and publication in Oxford Studies in\u2026"
+                }
+            },
+            {
+                "title": "Call for Applications: IWM Digital Humanism Fellowship, Vienna, 2027\u20132028",
+                "link": {
+                    "@href": "https://relcfp.com/cfp/2026/12/23/iwm-digital-humanism-fellowship-2027/"
+                },
+                "author": {
+                    "name": "RELCFP",
+                    "uri": "https://relcfp.com"
+                },
+                "updated": "2026-12-23T06:30:00.000Z",
+                "id": "https://relcfp.com/cfp/2026/12/23/iwm-digital-humanism-fellowship-2027/",
+                "content": {
+                    "@type": "html",
+                    "#text": "The Institute for Human Sciences offers four three-month fellowships in Vienna for critical research\u2026"
+                }
+            },
             {
                 "title": "Call for Applications: American Society for Aesthetics Dissertation Fellowships, 2027\u20132028",
                 "link": {
@@ -101,6 +133,118 @@
                 }
             },
             {
+                "title": "Recovery and Re-Enchantment: Romantic and Modernist Traits in Contemporary British Fiction",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/111310"
+                },
+                "author": {
+                    "name": "UPenn - cultural studies and historical approaches",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
+                },
+                "updated": "2026-12-19T19:48:20.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/111310",
+                "content": {
+                    "@type": "html",
+                    "#text": "full name / name of organization:\u00a0European Journal of English Studiescontact\u2026"
+                }
+            },
+            {
+                "title": "Recovery and Re-Enchantment: Romantic and Modernist Traits in Contemporary British Fiction",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/111310"
+                },
+                "author": {
+                    "name": "UPenn - Journals and Collections of Essays",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/journals-and-collections-of-essays"
+                },
+                "updated": "2026-12-19T19:48:20.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/111310",
+                "content": {
+                    "@type": "html",
+                    "#text": "full name / name of organization:\u00a0European Journal of English Studiescontact\u2026"
+                }
+            },
+            {
+                "title": "Religion(s) in, as, and through the Gothic Literary Imagination",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/111302"
+                },
+                "author": {
+                    "name": "UPenn - Religion",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/religion"
+                },
+                "updated": "2026-12-18T19:56:17.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/111302",
+                "content": {
+                    "@type": "html",
+                    "#text": "full name / name of organization:\u00a0Society for the Study of the American Gothic (SSAG)contact\u2026"
+                }
+            },
+            {
+                "title": "Call for Submissions: Central Asian Women\u2019s Cinema",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/111297"
+                },
+                "author": {
+                    "name": "UPenn - cultural studies and historical approaches",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
+                },
+                "updated": "2026-12-18T19:09:05.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/111297",
+                "content": {
+                    "@type": "html",
+                    "#text": "updated:\u00a0Friday, December 18, 2026 - 2:00pmfull name / name of organization:\u00a0Nace Zavrl (Editor,\u2026"
+                }
+            },
+            {
+                "title": "Call for Submissions: Central Asian Women\u2019s Cinema",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/111297"
+                },
+                "author": {
+                    "name": "UPenn - Journals and Collections of Essays",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/journals-and-collections-of-essays"
+                },
+                "updated": "2026-12-18T19:09:05.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/111297",
+                "content": {
+                    "@type": "html",
+                    "#text": "updated:\u00a0Friday, December 18, 2026 - 2:00pmfull name / name of organization:\u00a0Nace Zavrl (Editor,\u2026"
+                }
+            },
+            {
+                "title": "Performing Decolonization: Reflections on Post Independence Theatre and Beyond",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/111286"
+                },
+                "author": {
+                    "name": "UPenn - cultural studies and historical approaches",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
+                },
+                "updated": "2026-12-18T18:45:00.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/111286",
+                "content": {
+                    "@type": "html",
+                    "#text": "updated:\u00a0Friday, December 18, 2026 - 1:45pmfull name / name of organization:\u00a0HANSRAJ COLLEGEcontact\u2026"
+                }
+            },
+            {
+                "title": "Bordering and Rebordering the Land. Ecocrisis, Migrancy and Border Fortification Regimes in Contemporary Literature and Culture.",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/111293"
+                },
+                "author": {
+                    "name": "UPenn - Journals and Collections of Essays",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/journals-and-collections-of-essays"
+                },
+                "updated": "2026-12-18T12:57:17.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/111293",
+                "content": {
+                    "@type": "html",
+                    "#text": "full name / name of organization:\u00a0Christine Berberich / University of Portsmouth, UKcontact\u2026"
+                }
+            },
+            {
                 "title": "#CFP: Canadian Society for the Study of Religion 2027 Annual Meeting \u2014 CSSR: The Next 60 Years",
                 "link": {
                     "@href": "https://relcfp.com/cfp/2026/12/18/cfp-cssr-annual-meeting-2027/"
@@ -146,6 +290,38 @@
                 "content": {
                     "@type": "html",
                     "#text": "WGSJ invites proposals for papers, panels, creative performances, and research creation projects at\u2026"
+                }
+            },
+            {
+                "title": "Haunted Landscapes 3 Conference: Falmouth University, June 30 to 2nd July 2027",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/111281"
+                },
+                "author": {
+                    "name": "UPenn - cultural studies and historical approaches",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
+                },
+                "updated": "2026-12-17T20:48:20.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/111281",
+                "content": {
+                    "@type": "html",
+                    "#text": "updated:\u00a0Thursday, December 17, 2026 - 3:45pmfull name / name of organization:\u00a0Falmouth\u2026"
+                }
+            },
+            {
+                "title": "Washington Irving - ALA 2027 - Open Topic",
+                "link": {
+                    "@href": "https://call-for-papers.sas.upenn.edu/node/111280"
+                },
+                "author": {
+                    "name": "UPenn - cultural studies and historical approaches",
+                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
+                },
+                "updated": "2026-12-17T20:04:18.000Z",
+                "id": "https://call-for-papers.sas.upenn.edu/node/111280",
+                "content": {
+                    "@type": "html",
+                    "#text": "full name / name of organization:\u00a0The Washington Irving Societycontact\u2026"
                 }
             },
             {
@@ -373,70 +549,6 @@
                 }
             },
             {
-                "title": "GAMES OF WAR 2027 4th International Academic Conference",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/111236"
-                },
-                "author": {
-                    "name": "UPenn - cultural studies and historical approaches",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
-                },
-                "updated": "2026-12-16T21:20:05.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/111236",
-                "content": {
-                    "@type": "html",
-                    "#text": "updated:\u00a0Wednesday, December 16, 2026 - 4:15pmfull name / name of organization:\u00a0University of\u2026"
-                }
-            },
-            {
-                "title": "MUSEUM INSIDE OUT. Deconstructive Practices in the Museum Space",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/111230"
-                },
-                "author": {
-                    "name": "UPenn - cultural studies and historical approaches",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
-                },
-                "updated": "2026-12-16T21:15:00.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/111230",
-                "content": {
-                    "@type": "html",
-                    "#text": "updated:\u00a0Wednesday, December 16, 2026 - 4:15pmfull name / name of organization:\u00a0Accademia di Belle\u2026"
-                }
-            },
-            {
-                "title": "Black Periodicals at 200",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/111233"
-                },
-                "author": {
-                    "name": "UPenn - cultural studies and historical approaches",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
-                },
-                "updated": "2026-12-16T16:11:17.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/111233",
-                "content": {
-                    "@type": "html",
-                    "#text": "full name / name of organization:\u00a0Research Society for American Periodicalscontact\u2026"
-                }
-            },
-            {
-                "title": "FRAME 40.2: Material Forms",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/111214"
-                },
-                "author": {
-                    "name": "UPenn - cultural studies and historical approaches",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
-                },
-                "updated": "2026-12-16T11:28:30.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/111214",
-                "content": {
-                    "@type": "html",
-                    "#text": "full name / name of organization:\u00a0FRAME, Journal of Literary Studiescontact\u2026"
-                }
-            },
-            {
                 "title": "FRAME 40.2: Material Forms",
                 "link": {
                     "@href": "https://call-for-papers.sas.upenn.edu/node/111214"
@@ -450,22 +562,6 @@
                 "content": {
                     "@type": "html",
                     "#text": "full name / name of organization:\u00a0FRAME, Journal of Literary Studiescontact\u2026"
-                }
-            },
-            {
-                "title": "Special Issue: Dementia and Narrative Erasure",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/111208"
-                },
-                "author": {
-                    "name": "UPenn - Journals and Collections of Essays",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/journals-and-collections-of-essays"
-                },
-                "updated": "2026-12-16T09:00:41.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/111208",
-                "content": {
-                    "@type": "html",
-                    "#text": "full name / name of organization:\u00a0Literary Analysis: Text and Context (LATAC)contact\u2026"
                 }
             },
             {
@@ -498,54 +594,6 @@
                 "content": {
                     "@type": "html",
                     "#text": "full name / name of organization:\u00a0Pedagogy English &amp; Arts Knowledge Synthesis Conference / Northern\u2026"
-                }
-            },
-            {
-                "title": "M/C journal issue on the theme of \u2018surface\u2019",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/111205"
-                },
-                "author": {
-                    "name": "UPenn - Journals and Collections of Essays",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/journals-and-collections-of-essays"
-                },
-                "updated": "2026-12-16T06:53:26.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/111205",
-                "content": {
-                    "@type": "html",
-                    "#text": "full name / name of organization:\u00a0M/C journal- https://journal.media-culture.org.aucontact\u2026"
-                }
-            },
-            {
-                "title": "Trauma of Territory and Terrotory of Trauma: Representation in Literature and Culture",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/111178"
-                },
-                "author": {
-                    "name": "UPenn - cultural studies and historical approaches",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/cultural-studies-and-historical-approaches"
-                },
-                "updated": "2026-12-15T19:45:00.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/111178",
-                "content": {
-                    "@type": "html",
-                    "#text": "Trauma is simultaneously an individual experience and a collective phenomenon, shaped by the ways in\u2026"
-                }
-            },
-            {
-                "title": "Trauma of Territory and Terrotory of Trauma: Representation in Literature and Culture",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/111178"
-                },
-                "author": {
-                    "name": "UPenn - Journals and Collections of Essays",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/journals-and-collections-of-essays"
-                },
-                "updated": "2026-12-15T19:45:00.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/111178",
-                "content": {
-                    "@type": "html",
-                    "#text": "Trauma is simultaneously an individual experience and a collective phenomenon, shaped by the ways in\u2026"
                 }
             },
             {
@@ -661,38 +709,6 @@
                 }
             },
             {
-                "title": "#CFP: 2027 AAR Northeast Regional Conference",
-                "link": {
-                    "@href": "https://relcfp.com/cfp/2026/12/09/cfp-aar-northeast-regional-conference-2027/"
-                },
-                "author": {
-                    "name": "RELCFP",
-                    "uri": "https://relcfp.com"
-                },
-                "updated": "2026-12-09T00:00:00.000Z",
-                "id": "https://relcfp.com/cfp/2026/12/09/cfp-aar-northeast-regional-conference-2027/",
-                "content": {
-                    "@type": "html",
-                    "#text": "The American Academy of Religion\u2019s Northeast Region invites proposals for its March 12, 2027,\u2026"
-                }
-            },
-            {
-                "title": "#CFP: Canadian Theological Society 2027 Annual Meeting \u2014 Humanity/Humanities",
-                "link": {
-                    "@href": "https://relcfp.com/cfp/2026/12/09/cfp-canadian-theological-society-annual-meeting-2027/"
-                },
-                "author": {
-                    "name": "RELCFP",
-                    "uri": "https://relcfp.com"
-                },
-                "updated": "2026-12-09T00:00:00.000Z",
-                "id": "https://relcfp.com/cfp/2026/12/09/cfp-canadian-theological-society-annual-meeting-2027/",
-                "content": {
-                    "@type": "html",
-                    "#text": "The Canadian Theological Society invites individual and panel proposals for its June 1\u20133, 2027,\u2026"
-                }
-            },
-            {
                 "title": "Mundane Religion \u2014 2027 Graduate Student Conference",
                 "link": {
                     "@href": "https://call-for-papers.sas.upenn.edu/node/111043"
@@ -802,22 +818,6 @@
                 "content": {
                     "@type": "html",
                     "#text": "full name / name of organization:\u00a0Sociedad para la Teolog\u00eda Pentecostal Caribe\u00f1a (STPC)contact\u2026"
-                }
-            },
-            {
-                "title": "The Spirit and the Missio Dei: Continuities and Discontinuities in Caribbean Pentecostalism",
-                "link": {
-                    "@href": "https://call-for-papers.sas.upenn.edu/node/110549"
-                },
-                "author": {
-                    "name": "UPenn - Religion",
-                    "uri": "https://call-for-papers.sas.upenn.edu/category/religion"
-                },
-                "updated": "2026-11-21T06:58:32.000Z",
-                "id": "https://call-for-papers.sas.upenn.edu/node/110549",
-                "content": {
-                    "@type": "html",
-                    "#text": "full name / name of organization:\u00a0Society for Caribbean Pentecostal Theologycontact\u2026"
                 }
             },
             {
