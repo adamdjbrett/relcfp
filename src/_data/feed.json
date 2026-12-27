@@ -13,13 +13,45 @@
                 "@rel": "alternate"
             }
         ],
-        "updated": "2026-12-25T12:30:00.000Z",
+        "updated": "2026-12-26T12:30:00.000Z",
         "author": {
             "name": "Multiple Authors",
             "uri": "https://input.relcfp.com/"
         },
         "id": "https://input.relcfp.com/",
         "entry": [
+            {
+                "title": "Hegel Society of Great Britain Conference Grants \u2014 April 1, 2027, Deadline",
+                "link": {
+                    "@href": "https://relcfp.com/cfp/2026/12/26/hegel-society-great-britain-conference-grants-2027/"
+                },
+                "author": {
+                    "name": "RELCFP",
+                    "uri": "https://relcfp.com"
+                },
+                "updated": "2026-12-26T12:30:00.000Z",
+                "id": "https://relcfp.com/cfp/2026/12/26/hegel-society-great-britain-conference-grants-2027/",
+                "content": {
+                    "@type": "html",
+                    "#text": "The Hegel Society of Great Britain offers up to \u00a3400 for UK conferences related to Hegel or\u2026"
+                }
+            },
+            {
+                "title": "Call for Applications: Foundation for Philosophical Orientation Dissertation Fellowships, 2027\u20132028",
+                "link": {
+                    "@href": "https://relcfp.com/cfp/2026/12/26/foundation-philosophical-orientation-fellowships-2027/"
+                },
+                "author": {
+                    "name": "RELCFP",
+                    "uri": "https://relcfp.com"
+                },
+                "updated": "2026-12-26T06:30:00.000Z",
+                "id": "https://relcfp.com/cfp/2026/12/26/foundation-philosophical-orientation-fellowships-2027/",
+                "content": {
+                    "@type": "html",
+                    "#text": "The Foundation for Philosophical Orientation offers $30,000, 12-month dissertation fellowships to\u2026"
+                }
+            },
             {
                 "title": "Call for Submissions: 2027 APA Frank Chapman Sharp Memorial Prize",
                 "link": {
@@ -146,38 +178,6 @@
                 "content": {
                     "@type": "html",
                     "#text": "The American Philosophical Association invites essays on philosophical issues related to theism for\u2026"
-                }
-            },
-            {
-                "title": "Call for Nominations: 2027 Lebowitz Prize \u2014 APA and Phi Beta Kappa",
-                "link": {
-                    "@href": "https://relcfp.com/cfp/2026/12/21/lebowitz-prize-2027/"
-                },
-                "author": {
-                    "name": "RELCFP",
-                    "uri": "https://relcfp.com"
-                },
-                "updated": "2026-12-21T20:30:00.000Z",
-                "id": "https://relcfp.com/cfp/2026/12/21/lebowitz-prize-2027/",
-                "content": {
-                    "@type": "html",
-                    "#text": "Phi Beta Kappa and the American Philosophical Association seek nominations of philosopher pairs for\u2026"
-                }
-            },
-            {
-                "title": "Royal Institute of Philosophy Essay Prize: Humans and AI",
-                "link": {
-                    "@href": "https://relcfp.com/cfp/2026/12/21/royal-institute-philosophy-essay-prize-humans-and-ai/"
-                },
-                "author": {
-                    "name": "RELCFP",
-                    "uri": "https://relcfp.com"
-                },
-                "updated": "2026-12-21T20:00:00.000Z",
-                "id": "https://relcfp.com/cfp/2026/12/21/royal-institute-philosophy-essay-prize-humans-and-ai/",
-                "content": {
-                    "@type": "html",
-                    "#text": "The Royal Institute of Philosophy invites essays of up to 8,000 words on \u201cHumans and AI\u201d for its\u2026"
                 }
             },
             {
