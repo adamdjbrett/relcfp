@@ -1,0 +1,59 @@
+name: Post new items to Bluesky and Mastodon
+
+# Checks Posts and Firehose once a day, after the Daily rebuild. input.relcfp.com posts to the same
+# accounts 8 hours later, and each skips what the other has posted.
+on:
+  schedule:
+    - cron: "23 18 * * *"
+    - cron: "23 22 * * *" # only posts while clearing a backlog of 50 or more
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Print what would post without posting
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rss-to-social
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Post new items
+        env:
+          FEEDS: https://relcfp.com/posts/feed.atom https://relcfp.com/firehose.xml
+          PEER_STATE: https://raw.githubusercontent.com/adamdjbrett/input.relcfp.com/main/.github/rss-posted.json
+          BLUESKY_HANDLE: relcfp.com
+          BLUESKY_TAGS: "#acrel #aarsbl #sblaar"
+          BLUESKY_APP_PASSWORD: ${{ secrets.RELCFP_BLUESKY_APP_PASSWORD }}
+          MASTODON_SERVER: https://mastodon.social
+          MASTODON_TOKEN: ${{ secrets.RELCFP_MASTODON_TOKEN }}
+          CATCH_UP_RUN: ${{ github.event.schedule == '23 22 * * *' }}
+        run: node .github/scripts/rss-to-social.mjs ${{ inputs.dry_run && '--dry-run' || '' }}
+      # Also runs after a partial failure, so what was posted is not posted again.
+      - name: Save what was posted
+        if: ${{ !cancelled() && !inputs.dry_run }}
+        run: |
+          git add .github/rss-posted.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: record social posts"
+          for attempt in 1 2 3; do
+            if git pull --rebase origin main && git push origin HEAD:main; then exit 0; fi
+            sleep $((attempt * 5))
+          done
+          exit 1
