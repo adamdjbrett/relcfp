@@ -1,7 +1,8 @@
 // Posts new feed items to one Bluesky and one Mastodon account.
 //   node .github/scripts/rss-to-social.mjs             post what is new
 //   node .github/scripts/rss-to-social.mjs --dry-run   print it instead
-// Settings come from the workflow. The same script is used in relcfp, input.relcfp.com and dominationchronicles.com.
+// Settings come from the workflow. The same script is used in relcfp, input.relcfp.com, dominationchronicles.com
+// and adamdjbrett-v3.
 // .github/rss-posted.json records what was posted and what is waiting. If it is missing, the current
 // items are recorded without being posted.
 import { spawnSync } from "node:child_process";
@@ -13,6 +14,7 @@ const STATE_FILE = ".github/rss-posted.json";
 const MAX_ITEMS = 25; // per run
 const CATCH_UP_AT = 50; // a backlog this long turns the second daily run on until nothing is waiting
 const MAX_WAIT_SECONDS = 15;
+const MAX_AGE_DAYS = 30; // a feed shows only recent items, so removing one brings an old one back in
 
 const env = process.env;
 const list = (s = "") => s.split(/\s+/).filter(Boolean);
@@ -29,9 +31,13 @@ export function parseFeed(xml) {
 	const clean = (s = "") => unescape(s.replace(/^\s*<!\[CDATA\[([\s\S]*?)\]\]>\s*$/, "$1")).replace(/\s+/g, " ").trim();
 	return [...xml.matchAll(/<(entry|item)[\s>][\s\S]*?<\/\1>/g)].map(([item]) => ({
 		title: clean(item.match(/<title[^>]*>([\s\S]*?)<\/title>/)?.[1]),
-		url: clean(item.match(/<link[^>]*\shref=(["'])(.*?)\1/)?.[2] ?? item.match(/<link>([\s\S]*?)<\/link>/)?.[1])
+		url: clean(item.match(/<link[^>]*\shref=(["'])(.*?)\1/)?.[2] ?? item.match(/<link>([\s\S]*?)<\/link>/)?.[1]),
+		date: clean(item.match(/<(published|updated|pubDate)>([\s\S]*?)<\/\1>/)?.[2])
 	})).filter((i) => i.title && /^https?:\/\//.test(i.url));
 }
+
+// An item without a readable date counts as recent.
+export const isRecent = ({ date }, now = Date.now()) => !(now - Date.parse(date) > MAX_AGE_DAYS * 864e5);
 
 // Adds new items to the end of the queue and drops the ones every network already has, here or in a peer's record.
 export function updateQueue(state, items, networks, peers = []) {
@@ -191,7 +197,7 @@ async function main() {
 	}
 	if (!dryRun) for (const name of ["BLUESKY_APP_PASSWORD", "MASTODON_TOKEN"]) if (!env[name]) throw new Error(`${name} is not set`);
 
-	const has = updateQueue(state, items, names, list(env.PEER_STATE).map(peerState));
+	const has = updateQueue(state, items.filter((i) => isRecent(i)).map(({ title, url }) => ({ title, url })), names, list(env.PEER_STATE).map(peerState));
 	await save(state);
 	const batch = state.queue.slice(0, MAX_ITEMS);
 	console.log(`${state.queue.length} waiting, posting ${batch.length}.`);

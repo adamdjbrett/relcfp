@@ -1,7 +1,7 @@
 // node --test .github/scripts/rss-to-social.test.mjs
 import test from "node:test";
 import assert from "node:assert/strict";
-import { facets, keyFor, lengths, ogTags, parseFeed, textFor, updateQueue } from "./rss-to-social.mjs";
+import { facets, isRecent, keyFor, lengths, ogTags, parseFeed, textFor, updateQueue } from "./rss-to-social.mjs";
 
 const NETS = ["bluesky", "mastodon"];
 const item = (n) => ({ title: `T${n}`, url: `https://a.org/${n}/` });
@@ -9,9 +9,9 @@ const items = (n) => Array.from({ length: n }, (_, i) => item(i));
 const state = (more) => ({ catchUp: false, queue: [], bluesky: {}, mastodon: {}, ...more });
 
 test("reads Atom with either quote and RSS", () => {
-	const want = [{ title: "A & B", url: "https://a.org/x/?a=1&b=2" }];
-	for (const q of [`"`, `'`]) assert.deepEqual(parseFeed(`<feed><title>F</title><link href=${q}https://a.org/${q}/><entry><title type=${q}html${q}>A &amp; B</title><link href=${q}https://a.org/x/?a=1&amp;b=2${q}/></entry></feed>`), want);
-	assert.deepEqual(parseFeed(`<rss><channel><title>F</title><link>https://a.org/</link><item><title><![CDATA[A & B]]></title><link>https://a.org/x/?a=1&amp;b=2</link></item></channel></rss>`), want);
+	const want = [{ title: "A & B", url: "https://a.org/x/?a=1&b=2", date: "2026-12-28T06:30:00Z" }];
+	for (const q of [`"`, `'`]) assert.deepEqual(parseFeed(`<feed><title>F</title><link href=${q}https://a.org/${q}/><entry><title type=${q}html${q}>A &amp; B</title><link href=${q}https://a.org/x/?a=1&amp;b=2${q}/><updated>2026-12-28T06:30:00Z</updated></entry></feed>`), want);
+	assert.deepEqual(parseFeed(`<rss><channel><title>F</title><link>https://a.org/</link><item><title><![CDATA[A & B]]></title><link>https://a.org/x/?a=1&amp;b=2</link><pubDate>2026-12-28T06:30:00Z</pubDate></item></channel></rss>`), want);
 });
 
 test("an item in two feeds, or with a changed scheme, www or slash, is queued once", () => {
@@ -64,4 +64,11 @@ test("long titles are cut so the link and hashtags fit", () => {
 test("og tags survive minified and reordered attributes", () => {
 	assert.deepEqual(ogTags(`<meta content=https://a.org/i.webp property=og:image><meta property="og:description" content="A > B &amp; C">`),
 		{ image: "https://a.org/i.webp", description: "A > B & C" });
+});
+
+test("an old item that comes back into the feed is not news", () => {
+	const now = Date.parse("2026-12-29T00:00:00Z");
+	assert.equal(isRecent({ date: "2026-12-28T18:31:10.000Z" }, now), true);
+	assert.equal(isRecent({ date: "Mon, 23 Nov 2026 06:30:00 +0000" }, now), false);
+	assert.equal(isRecent({ date: "" }, now), true);
 });
