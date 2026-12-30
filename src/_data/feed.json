@@ -13,13 +13,29 @@
                 "@rel": "alternate"
             }
         ],
-        "updated": "2026-12-28T18:31:10.000Z",
+        "updated": "2026-12-30T00:00:00.000Z",
         "author": {
             "name": "Multiple Authors",
             "uri": "https://input.relcfp.com/"
         },
         "id": "https://input.relcfp.com/",
         "entry": [
+            {
+                "title": "#CFP: Audience and Algorithms \u2014 JCRT Conference, April 1\u20132, 2027",
+                "link": {
+                    "@href": "https://relcfp.com/cfp/2026/12/30/cfp-jcrt-audience-and-algorithms-2027/"
+                },
+                "author": {
+                    "name": "RELCFP",
+                    "uri": "https://relcfp.com"
+                },
+                "updated": "2026-12-30T00:00:00.000Z",
+                "id": "https://relcfp.com/cfp/2026/12/30/cfp-jcrt-audience-and-algorithms-2027/",
+                "content": {
+                    "@type": "html",
+                    "#text": "The Journal for Cultural and Religious Theory invites papers, panels, and alternative formats for\u2026"
+                }
+            },
             {
                 "title": "HOLOTROPIC ART: Journal of Visual Culture, Sacred Iconography & Aesthetics (Vol. 1, Issue 1, Spring 2027)",
                 "link": {
@@ -546,22 +562,6 @@
                 "content": {
                     "@type": "html",
                     "#text": "full name / name of organization:\u00a0Interdisciplinary Literary Studiescontact\u2026"
-                }
-            },
-            {
-                "title": "Call for Submissions: 2027 Marc Sanders Prize in Philosophy of Religion",
-                "link": {
-                    "@href": "https://relcfp.com/cfp/2026/12/23/marc-sanders-prize-philosophy-of-religion-2027/"
-                },
-                "author": {
-                    "name": "RELCFP",
-                    "uri": "https://relcfp.com"
-                },
-                "updated": "2026-12-23T12:30:00.000Z",
-                "id": "https://relcfp.com/cfp/2026/12/23/marc-sanders-prize-philosophy-of-religion-2027/",
-                "content": {
-                    "@type": "html",
-                    "#text": "The Marc Sanders Prize in Philosophy of Religion awards $5,000 and publication in Oxford Studies in\u2026"
                 }
             },
             {

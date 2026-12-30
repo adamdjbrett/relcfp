@@ -8,12 +8,23 @@ sitemap: false
   <title>Input 4 RELCFP</title>
   <link href="https://input.relcfp.com/feed.xml" rel="self" type="application/atom+xml" />
   <link href="https://input.relcfp.com/" rel="alternate" />
-  <updated>2026-12-28T18:31:10.000Z</updated>
+  <updated>2026-12-30T00:00:00.000Z</updated>
   <author>
     <name>Multiple Authors</name>
     <uri>https://input.relcfp.com/</uri>
   </author>
   <id>https://input.relcfp.com/</id>
+  <entry>
+    <title>#CFP: Audience and Algorithms — JCRT Conference, April 1–2, 2027</title>
+    <link href="https://relcfp.com/cfp/2026/12/30/cfp-jcrt-audience-and-algorithms-2027/" />
+    <author>
+      <name>RELCFP</name>
+      <uri>https://relcfp.com</uri>
+    </author>
+    <updated>2026-12-30T00:00:00.000Z</updated>
+    <id>https://relcfp.com/cfp/2026/12/30/cfp-jcrt-audience-and-algorithms-2027/</id>
+    <content type="html">The Journal for Cultural and Religious Theory invites papers, panels, and alternative formats for…</content>
+  </entry>
   <entry>
     <title>HOLOTROPIC ART: Journal of Visual Culture, Sacred Iconography &amp; Aesthetics (Vol. 1, Issue 1, Spring 2027)</title>
     <link href="https://call-for-papers.sas.upenn.edu/node/111512" />
@@ -376,17 +387,6 @@ sitemap: false
     <updated>2026-12-24T06:12:43.000Z</updated>
     <id>https://call-for-papers.sas.upenn.edu/node/111402</id>
     <content type="html">full name / name of organization: Interdisciplinary Literary Studiescontact…</content>
-  </entry>
-  <entry>
-    <title>Call for Submissions: 2027 Marc Sanders Prize in Philosophy of Religion</title>
-    <link href="https://relcfp.com/cfp/2026/12/23/marc-sanders-prize-philosophy-of-religion-2027/" />
-    <author>
-      <name>RELCFP</name>
-      <uri>https://relcfp.com</uri>
-    </author>
-    <updated>2026-12-23T12:30:00.000Z</updated>
-    <id>https://relcfp.com/cfp/2026/12/23/marc-sanders-prize-philosophy-of-religion-2027/</id>
-    <content type="html">The Marc Sanders Prize in Philosophy of Religion awards $5,000 and publication in Oxford Studies in…</content>
   </entry>
   <entry>
     <title>The Dismal - Saints English Graduate Conference 2027</title>
